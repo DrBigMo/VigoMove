@@ -309,6 +309,18 @@ document.getElementById('view-reset').addEventListener('click', () => {
   select(null);
   flyTo(homeTarget, homeOffset);
 });
+// The muscles alone, for looking at one muscle without the skeleton in front of it
+document.getElementById('view-muscles').addEventListener('click', () => {
+  for (const id of Object.keys(SYSTEMS)) {
+    const on = id === 'muscular';
+    if (on) systemsOn.add(id);
+    else systemsOn.delete(id);
+    if (layerInputs[id]) layerInputs[id].checked = on;
+  }
+  applyVisibility();
+  select(null);
+  flyTo(homeTarget, homeOffset);
+});
 searchEl.addEventListener('input', renderList);
 
 // Sizing and rendering loop
