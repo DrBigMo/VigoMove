@@ -71,6 +71,7 @@ let homeTarget = new THREE.Vector3();
 let homeOffset = new THREE.Vector3(0, 0, 4);
 let selected = null;
 let focus = null;
+let homeSet = false;
 const systemsOn = new Set(Object.keys(SYSTEMS).filter((id) => !DEFAULT_OFF.has(id)));
 const layerInputs = {};
 
@@ -80,22 +81,7 @@ function applyVisibility() {
   }
 }
 
-function setupModel(parts, scenes, built) {
-  meshes = built;
-  for (const scene of scenes) root.add(scene);
-
-  // The whole model's bounds set the home view, centred on the body.
-  const box = new THREE.Box3();
-  for (const mesh of meshes) box.union(mesh.userData.box);
-  modelHeight = box.max.y - box.min.y;
-  homeTarget = box.getCenter(new THREE.Vector3());
-  homeOffset = new THREE.Vector3(0, 0, modelHeight * 2.1);
-  controls.target.copy(homeTarget);
-  camera.position.copy(homeTarget).add(homeOffset);
-  controls.minDistance = modelHeight * 0.1;
-  controls.maxDistance = modelHeight * 6;
-  controls.update();
-
+function buildLayers(parts) {
   const counts = {};
   for (const p of parts) counts[p.system] = (counts[p.system] || 0) + 1;
   for (const id of Object.keys(SYSTEMS)) {
@@ -115,8 +101,31 @@ function setupModel(parts, scenes, built) {
     layerInputs[id] = input;
   }
 
-  applyVisibility();
   renderList();
+}
+
+// The first system that arrives sets the home view, centred on the body.
+function setHome(built) {
+  const box = new THREE.Box3();
+  for (const mesh of built) box.union(mesh.userData.box);
+  modelHeight = box.max.y - box.min.y;
+  homeTarget = box.getCenter(new THREE.Vector3());
+  homeOffset = new THREE.Vector3(0, 0, modelHeight * 2.1);
+  controls.target.copy(homeTarget);
+  camera.position.copy(homeTarget).add(homeOffset);
+  controls.minDistance = modelHeight * 0.1;
+  controls.maxDistance = modelHeight * 6;
+  controls.update();
+}
+
+function addSystem(scenes, built) {
+  for (const scene of scenes) root.add(scene);
+  meshes.push(...built);
+  if (!homeSet && built.length) {
+    setHome(built);
+    homeSet = true;
+  }
+  applyVisibility();
 }
 
 // Search by the dataset's English names and ids
@@ -250,11 +259,13 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera);
 });
 
-loadAtlas(materialFor, (done, total) => {
-  statusEl.textContent = `در حال بارگذاری مدل… ${done} از ${total}`;
-})
-  .then(({ atlas, scenes, meshes: built }) => {
-    setupModel(atlas.parts, scenes, built);
+loadAtlas(
+  materialFor,
+  (atlas) => buildLayers(atlas.parts),
+  (done, total) => { statusEl.textContent = `در حال بارگذاری مدل… ${done} از ${total}`; },
+  (system, scenes, built) => addSystem(scenes, built),
+)
+  .then(() => {
     statusEl.textContent = 'برای چرخاندن بکشید، برای بزرگ‌نمایی چرخ موس یا دو انگشت را استفاده کنید و روی هر ساختار بزنید.';
   })
   .catch((error) => {

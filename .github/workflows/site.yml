@@ -1,0 +1,29 @@
+name: Check site
+
+# The viewer is plain ES modules with an import map, so nothing builds them here:
+# this job only proves the scripts and pages parse.
+on:
+  push:
+    paths:
+      - '**/*.js'
+      - '**/*.html'
+      - '**/*.css'
+  workflow_dispatch:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          for f in js/*.js; do
+            cp "$f" "/tmp/$(basename "$f" .js).mjs"
+            node --check "/tmp/$(basename "$f" .js).mjs"
+            echo "$f ok"
+          done

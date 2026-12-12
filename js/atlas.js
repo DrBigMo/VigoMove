@@ -10,39 +10,49 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const MODEL_DIR = 'https://cdn.jsdelivr.net/gh/DrBigMo/VigoMove@model-data/';
 
-// Returns the manifest, one scene per body system, and one mesh per structure.
-export async function loadAtlas(materialFor, onProgress) {
+// The skeleton and the muscles are what a first look needs, so they load first
+const FIRST = ['skeletal', 'muscular'];
+
+function order(system) {
+  const index = FIRST.indexOf(system);
+  return index === -1 ? FIRST.length : index;
+}
+
+// Loads the model system by system, handing each one over as it arrives.
+export async function loadAtlas(materialFor, onAtlas, onProgress, onSystem) {
   const response = await fetch(MODEL_DIR + 'index.json');
   if (!response.ok) throw new Error('Anatomy index could not be loaded.');
   const atlas = await response.json();
-
-  const loader = new GLTFLoader();
-  const entries = Object.entries(atlas.systems);
-  const total = entries.reduce((sum, [, info]) => sum + info.files.length, 0);
-  let done = 0;
-
-  const loaded = await Promise.all(entries.flatMap(([system, info]) => info.files.map(async (file) => {
-    const gltf = await loader.loadAsync(MODEL_DIR + file);
-    onProgress(++done, total);
-    return { system, scene: gltf.scene };
-  })));
+  onAtlas(atlas);
 
   const parts = new Map(atlas.parts.map((part) => [part.name, part]));
-  const scenes = [];
-  const meshes = [];
-  for (const { system, scene } of loaded) {
-    scene.updateMatrixWorld(true);
-    scene.traverse((node) => {
-      if (!node.isMesh) return;
-      // A structure exported as several primitives keeps its name with a suffix
-      const part = parts.get(node.name)
-        || { id: node.name, name: node.name.replace(/_\d+$/, ''), system };
-      node.material = materialFor(part.system);
-      node.userData.part = part;
-      node.userData.box = new THREE.Box3().setFromObject(node);
-      meshes.push(node);
-    });
-    scenes.push(scene);
+  const entries = Object.entries(atlas.systems);
+  entries.sort((a, b) => order(a[0]) - order(b[0]));
+  const total = entries.reduce((sum, [, info]) => sum + info.files.length, 0);
+  const loader = new GLTFLoader();
+  let done = 0;
+
+  for (const [system, info] of entries) {
+    const scenes = [];
+    const meshes = [];
+    for (const file of info.files) {
+      const gltf = await loader.loadAsync(MODEL_DIR + file);
+      onProgress(++done, total);
+      const scene = gltf.scene;
+      scene.updateMatrixWorld(true);
+      scene.traverse((node) => {
+        if (!node.isMesh) return;
+        // A structure exported as several primitives keeps its name with a suffix
+        const part = parts.get(node.name)
+          || { id: node.name, name: node.name.replace(/_\d+$/, ''), system };
+        node.material = materialFor(part.system);
+        node.userData.part = part;
+        node.userData.box = new THREE.Box3().setFromObject(node);
+        meshes.push(node);
+      });
+      scenes.push(scene);
+    }
+    onSystem(system, scenes, meshes);
   }
-  return { atlas, scenes, meshes };
+  return atlas;
 }
