@@ -40,6 +40,28 @@ jobs:
             blender -b "$blend" --python scripts/blend_inventory.py -- "inventory/objects-$i.tsv" || true
           done < inventory/blend-files.txt
 
+      - name: Export glTF per body system
+        run: |
+          blender -b source/unzipped/Z-Anatomy/Startup.blend --python-exit-code 1 --python scripts/export_gltf.py -- export
+          ls export/*.glb > /dev/null || { echo "No .glb files were exported"; exit 1; }
+          for f in export/*.glb; do
+            size=$(stat -c %s "$f")
+            echo "$f $size bytes"
+            if [ "$size" -ge 20000000 ]; then echo "$f is over jsDelivr's 20 MB limit"; exit 1; fi
+          done
+
+      - name: Publish model files to the model-data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd export
+          git init -q -b model-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Export Z-Anatomy model files"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/model-data
+
       - name: Commit inventory
         run: |
           git config user.name "github-actions[bot]"

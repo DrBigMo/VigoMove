@@ -1,48 +1,46 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-// Loads the BodyParts3D whole-body model (CC BY 4.0, see ATTRIBUTION.md).
-// models/atlas.json lists every mesh (part) and the chunk that holds its data.
-// Each chunk is a binary file; a part's positions, normals and indices are byte offsets into its chunk.
-// The binary chunks are too large and not publishable from the project, so they are read from
-// the public GitHub mirror of the same data (jsDelivr serves them with CORS).
+// Loads the Z-Anatomy whole-body model (CC BY-SA 4.0, see ATTRIBUTION.md).
+// index.json lists every exported structure with its body system; each system is one .glb file.
+// The .glb files are too large for this site's own hosting and its publisher rejects .bin files,
+// so .github/workflows/model.yml commits them to the repository's model-data branch, which
+// jsDelivr serves with CORS.
 
-const MODEL_DIR = 'models/';
-const CHUNK_DIR = 'https://cdn.jsdelivr.net/gh/ashemag/human-atlas@main/public/models/';
+const MODEL_DIR = 'https://cdn.jsdelivr.net/gh/DrBigMo/VigoMove@model-data/';
 
-async function loadChunk(chunk) {
-  const response = await fetch(CHUNK_DIR + chunk.url.split('/').pop());
-  if (!response.ok) throw new Error('Anatomy file could not be loaded.');
-  const buffer = await response.arrayBuffer();
-  if (buffer.byteLength !== chunk.bytes) throw new Error('Anatomy file was incomplete. Please reload the page.');
-  return buffer;
-}
-
-function geometryFor(part, buffer) {
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buffer, part.positions, part.vertexCount * 3), 3));
-  geometry.setAttribute('normal', new THREE.BufferAttribute(new Int16Array(buffer, part.normals, part.vertexCount * 3), 3, true));
-  geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(buffer, part.indices, part.indexCount), 1));
-  return geometry;
-}
-
-// Returns the manifest and one mesh per part, in the same order as atlas.parts.
+// Returns the manifest, one scene per body system, and one mesh per structure.
 export async function loadAtlas(materialFor, onProgress) {
-  const response = await fetch(MODEL_DIR + 'atlas.json');
+  const response = await fetch(MODEL_DIR + 'index.json');
   if (!response.ok) throw new Error('Anatomy index could not be loaded.');
   const atlas = await response.json();
 
+  const loader = new GLTFLoader();
+  const entries = Object.entries(atlas.systems);
   let done = 0;
-  const buffers = await Promise.all(atlas.chunks.map(async (chunk) => {
-    const buffer = await loadChunk(chunk);
-    onProgress(++done, atlas.chunks.length);
-    return buffer;
+
+  const loaded = await Promise.all(entries.map(async ([system, info]) => {
+    const gltf = await loader.loadAsync(MODEL_DIR + info.file);
+    onProgress(++done, entries.length);
+    return { system, scene: gltf.scene };
   }));
 
-  const meshes = atlas.parts.map((part) => {
-    const mesh = new THREE.Mesh(geometryFor(part, buffers[part.chunk]), materialFor(part.system));
-    mesh.name = part.id;
-    mesh.userData.part = part;
-    return mesh;
-  });
-  return { atlas, meshes };
+  const parts = new Map(atlas.parts.map((part) => [part.name, part]));
+  const scenes = [];
+  const meshes = [];
+  for (const { system, scene } of loaded) {
+    scene.updateMatrixWorld(true);
+    scene.traverse((node) => {
+      if (!node.isMesh) return;
+      // A structure exported as several primitives keeps its name with a suffix
+      const part = parts.get(node.name)
+        || { id: node.name, name: node.name.replace(/_\d+$/, ''), system };
+      node.material = materialFor(part.system);
+      node.userData.part = part;
+      node.userData.box = new THREE.Box3().setFromObject(node);
+      meshes.push(node);
+    });
+    scenes.push(scene);
+  }
+  return { atlas, scenes, meshes };
 }

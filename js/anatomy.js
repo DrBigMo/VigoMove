@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadAtlas } from './atlas.js';
 
-// Systems of the BodyParts3D model (ids from the dataset): Persian name, colour and description.
+// Systems of the Z-Anatomy model: Persian name, colour and description.
 const SYSTEMS = {
   skeletal: { fa: 'اسکلت', color: 0xe2d9ba, desc: 'استخوان‌ها چارچوب بدن را می‌سازند، از اندام‌ها محافظت می‌کنند و محل اتصال عضلات‌اند.' },
   muscular: { fa: 'عضلات', color: 0xa85b50, desc: 'عضلات با کشیدن نقاط اتصال خود حرکت ایجاد می‌کنند و وضعیت بدن را حفظ می‌کنند.' },
@@ -17,6 +17,7 @@ const SYSTEMS = {
   lymphatic: { fa: 'لنفاوی', color: 0x879f7c, desc: 'عروق و غدد لنفاوی مایع اضافی بافت‌ها را برمی‌گردانند و در ایمنی نقش دارند.' },
   endocrine: { fa: 'غدد درون‌ریز', color: 0xc5a09a, desc: 'غدد درون‌ریز هورمون‌هایی تولید می‌کنند که متابولیسم، رشد و پاسخ به استرس را تنظیم می‌کنند.' },
   reproductive: { fa: 'تناسلی', color: 0xbda098, desc: 'ساختارهای تناسلی مردانه در تولید و انتقال اسپرم و هورمون‌های جنسی نقش دارند.' },
+  visceral: { fa: 'احشا', color: 0xa8998a, desc: 'ساختارهای داخلی قفسه سینه و شکم که در دسته‌های دیگر جای نمی‌گیرند.' },
   integumentary: { fa: 'پوشش بدن', color: 0xba9b7d, desc: 'پوست مرز محافظ بدن است و در حس و تنظیم دما نقش دارد.' },
   connective: { fa: 'بافت پیوندی', color: 0xaec3bb, desc: 'غضروف، رباط‌ها و سایر بافت‌های پیوندی ساختارها را نگه می‌دارند و بارهای مکانیکی را پخش می‌کنند.' },
 };
@@ -59,6 +60,9 @@ const materials = {};
 for (const [id, system] of Object.entries(SYSTEMS)) {
   materials[id] = new THREE.MeshStandardMaterial({ color: system.color, roughness: 0.55, metalness: 0 });
 }
+// A structure whose system the export could not name is still shown, in a neutral colour
+const otherMaterial = new THREE.MeshStandardMaterial({ color: 0xa8998a, roughness: 0.55, metalness: 0 });
+const materialFor = (system) => materials[system] || otherMaterial;
 const highlight = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0x3a2a00, roughness: 0.4 });
 
 let meshes = [];
@@ -76,17 +80,13 @@ function applyVisibility() {
   }
 }
 
-function setupModel(parts, built) {
+function setupModel(parts, scenes, built) {
   meshes = built;
-  for (const mesh of meshes) root.add(mesh);
+  for (const scene of scenes) root.add(scene);
 
   // The whole model's bounds set the home view, centred on the body.
   const box = new THREE.Box3();
-  const corner = new THREE.Vector3();
-  for (const p of parts) {
-    box.expandByPoint(corner.fromArray(p.bounds[0]));
-    box.expandByPoint(corner.fromArray(p.bounds[1]));
-  }
+  for (const mesh of meshes) box.union(mesh.userData.box);
   modelHeight = box.max.y - box.min.y;
   homeTarget = box.getCenter(new THREE.Vector3());
   homeOffset = new THREE.Vector3(0, 0, modelHeight * 2.1);
@@ -175,7 +175,7 @@ function updateFocus() {
 }
 
 function select(mesh) {
-  if (selected) selected.material = materials[selected.userData.part.system];
+  if (selected) selected.material = materialFor(selected.userData.part.system);
   selected = mesh;
   markActive(mesh ? mesh.userData.part.id : null);
   if (!mesh) {
@@ -187,15 +187,12 @@ function select(mesh) {
   showSystem(p.system);
   mesh.material = highlight;
   infoName.textContent = p.name;
-  infoId.textContent = `${p.id} · ${p.conceptId}`;
-  infoSystem.textContent = SYSTEMS[p.system].fa;
-  infoDesc.textContent = SYSTEMS[p.system].desc;
+  infoId.textContent = p.id;
+  infoSystem.textContent = SYSTEMS[p.system] ? SYSTEMS[p.system].fa : p.system;
+  infoDesc.textContent = SYSTEMS[p.system] ? SYSTEMS[p.system].desc : '';
   infoEl.hidden = false;
 
-  const box = new THREE.Box3(
-    new THREE.Vector3().fromArray(p.bounds[0]),
-    new THREE.Vector3().fromArray(p.bounds[1]),
-  );
+  const box = mesh.userData.box;
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
   const distance = Math.max(modelHeight * 0.15, Math.max(size.x, size.y, size.z) * 3);
@@ -253,11 +250,11 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera);
 });
 
-loadAtlas((system) => materials[system], (done, total) => {
+loadAtlas(materialFor, (done, total) => {
   statusEl.textContent = `در حال بارگذاری مدل… ${done} از ${total}`;
 })
-  .then(({ atlas, meshes: built }) => {
-    setupModel(atlas.parts, built);
+  .then(({ atlas, scenes, meshes: built }) => {
+    setupModel(atlas.parts, scenes, built);
     statusEl.textContent = 'برای چرخاندن بکشید، برای بزرگ‌نمایی چرخ موس یا دو انگشت را استفاده کنید و روی هر ساختار بزنید.';
   })
   .catch((error) => {

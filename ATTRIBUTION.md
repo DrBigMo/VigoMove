@@ -1,29 +1,50 @@
 # Anatomy data attribution
 
-BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
+Z-Anatomy, *The libre 3D atlas of anatomy*, by Gauthier Kervyn, Marcin Zieliński and contributors,
+licensed under CC Attribution-ShareAlike 4.0 International.
 
-- License: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html (updated 2025-02-27)
-- Dataset: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
-- License terms: https://creativecommons.org/licenses/by/4.0/
-- Source geometry: `isa_BP3D_4.0_obj_99.zip`, BodyParts3D 4.0.
-- English names and relationships: IS-A and PART-OF concept, element, and inclusion tables from the same archive.
-- Publication: Mitsuhashi et al. (2009), BodyParts3D: 3D structure database for anatomical concepts. https://doi.org/10.1093/nar/gkn613
+- Project: https://www.z-anatomy.com/
+- Repository: https://github.com/Z-Anatomy/Models-of-human-anatomy
+- Model file: `Z-Anatomy.zip`, in which `Startup.blend` holds the whole-body model
+- License: https://creativecommons.org/licenses/by-sa/4.0/
 
-Adaptations: axes and units converted from millimeters/Z-up to meters/Y-up; translated to rest at the stage; geometry simplified using meshoptimizer with 0.2% relative error limit per structure; normals quantized to signed 16-bit; packed into binary chunks; curated display system groupings and colors. The source contains 2,234 individual OBJ meshes; all remain represented. The combined hierarchy contains 3,432 named FMA concepts, which may reference multiple meshes. Original source identity is preserved in the manifest.
+Derived data: the structures come from Z-Anatomy, which builds on BodyParts3D. Z-Anatomy's own
+attribution line for the models it adapts reads:
 
-Source OBJ comments mention an older CC BY-SA 2.1 Japan license. The official current database license linked above supersedes that legacy text and explicitly permits redistribution and adaptation under CC BY 4.0.
+> BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan
+> Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0
 
-BodyParts3D represents an adult male reference anatomy based on TARO MRI and anatomical illustration refinements. It is not a complete model of every possible human anatomical structure or variation. This interface is educational and is not a clinical tool.
+- BodyParts3D: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+- Publication: Mitsuhashi et al. (2009), BodyParts3D: 3D structure database for anatomical
+  concepts. https://doi.org/10.1093/nar/gkn613
 
-## Historical assets (not included in the current release)
+Adaptations made here: the model is exported from `Startup.blend` into one glTF binary per body
+system, split by the model's own top-level collections; the scene's display collections,
+reference lines, planes, movements, insertion surfaces and helper objects are not exported; structures
+are coloured and grouped by the display systems of this interface. Nothing of the geometry is altered.
 
-Earlier repository revisions included female reference anatomy: Kristen Browne and Heidi Schlehlein, Human Reference Atlas / HuBMAP, *3D Reference Organ Set for Female v1.5* (2023). CC BY 4.0. Geometry adapted for this viewer.
+This site's own code (viewer, pages and export script) is licensed under CC BY-SA 4.0 as well, so the
+whole published work carries one license, as the share-alike term asks.
 
-- Source DOI: https://doi.org/10.48539/HBM352.BTSQ.586
-- Dataset: https://lod.humanatlas.io/ref-organ/united-female/v1.5
-- Original GLB: https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.5/assets/3d-vh-f-united.glb
-- License: https://creativecommons.org/licenses/by/4.0/
+## Parts not included (non-commercial licenses)
 
-Adaptations: translated native meter/Y-up coordinates onto the stage, coincident vertices welded and source normals averaged, geometry simplified with a 0.2% per-structure relative error bound, and normals quantized. Colors and display systems are curated for this interface. All 888 source meshes are represented, with 1,073 source nodes available as selectable individual or compound concepts.
+Z-Anatomy includes two models it licenses for non-commercial use only, so they are excluded from the
+export and do not appear in this atlas:
 
-This is a reference assembly with whole-body surface and selected organs, including female reproductive anatomy. Its skeleton and muscle coverage is partial. It is not a complete model of every human structure or a single-person scan. Eight placenta/umbilical structures are classified under Pregnancy reference and hidden by default.
+- Kidney, by Lissie Cowley, CC BY-NC 4.0
+- Anatomy of the inner ear, University of Dundee School of Medicine, CC BY-NC-SA 4.0
+
+`scripts/export_gltf.py` skips these structures by name and writes the ones it skipped to
+`excluded.txt`, which is committed with the model files.
+
+## Historical asset (not included)
+
+An earlier revision of this interface showed the HuBMAP *3D Reference Organ Set for Female v1.5*
+(Kristen Browne and Heidi Schlehlein, CC BY 4.0, DOI 10.48539/HBM352.BTSQ.586). It is no longer
+used: Z-Anatomy covers far more structures.
+
+## Scope
+
+Z-Anatomy is a reference anatomy of one adult male body. Its authors maintain a to-do list of
+structures still to be modelled, so this atlas is not a complete model of every human structure or
+variation. It is educational and is not a clinical tool.
