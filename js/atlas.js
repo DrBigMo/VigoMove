@@ -88,8 +88,13 @@ export async function loadAtlas(materialFor, onAtlas, onProgress, onSystem) {
       onProgress(++done, total);
       const scene = gltf.scene;
       scene.updateMatrixWorld(true);
+      // The meshes are collected first, because an outline added while walking the tree
+      // would itself be walked, and its own outline, and so on
+      const found = [];
       scene.traverse((node) => {
-        if (!node.isMesh) return;
+        if (node.isMesh) found.push(node);
+      });
+      for (const node of found) {
         // Blender keeps the model's leading spaces in some names, and a structure exported
         // as several primitives keeps its name with a suffix
         const name = node.name.trim();
@@ -113,7 +118,7 @@ export async function loadAtlas(materialFor, onAtlas, onProgress, onSystem) {
           node.add(outline);
         }
         meshes.push(node);
-      });
+      }
       scenes.push(scene);
     }
     onSystem(system, scenes, meshes);
