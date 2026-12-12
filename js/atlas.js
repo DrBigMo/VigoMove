@@ -21,9 +21,8 @@ const TEXTURE_SIZE = 0.05;
 const outlineMaterial = new THREE.MeshBasicMaterial({ color: 0x241713, side: THREE.BackSide });
 
 // Projects each vertex's position along the axis its normal points away from, so a texture
-// tiles over the surface without the source model having to carry UVs.
+// tiles over the surface whatever UVs the source model carries, which are unusable here.
 function addBoxUv(geometry) {
-  if (geometry.attributes.uv) return;
   const position = geometry.attributes.position;
   const normal = geometry.attributes.normal;
   if (!normal) return;

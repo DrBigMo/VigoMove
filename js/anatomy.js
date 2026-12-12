@@ -98,7 +98,7 @@ new THREE.TextureLoader().load('textures/muscle-fibres.jpg', (photo) => {
   const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
   for (let i = 0; i < pixels.data.length; i += 4) {
     const grey = (0.3 * pixels.data[i] + 0.59 * pixels.data[i + 1] + 0.11 * pixels.data[i + 2]) / 255;
-    const value = Math.round(255 * (0.64 + 0.36 * grey));
+    const value = Math.round(255 * (0.4 + 0.6 * grey));
     pixels.data[i] = value;
     pixels.data[i + 1] = value;
     pixels.data[i + 2] = value;
@@ -113,8 +113,9 @@ new THREE.TextureLoader().load('textures/muscle-fibres.jpg', (photo) => {
   for (const material of materials.muscular) {
     material.map = detail;
     material.bumpMap = detail;
-    material.bumpScale = 0.0015;
+    material.bumpScale = 0.0025;
     material.roughnessMap = detail;
+    material.roughness = 0.55;
     material.needsUpdate = true;
   }
 });
