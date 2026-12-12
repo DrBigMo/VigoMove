@@ -66,14 +66,15 @@ const root = new THREE.Group();
 scene.add(root);
 
 // Neighbouring structures get slightly different tones of their system's colour, so the
-// boundary between two muscles stays readable instead of merging into one mass
-const SHADES = 8;
+// boundary between two muscles stays readable instead of merging into one mass.
+const SHADES = 10;
+
 const materials = {};
 for (const [id, system] of Object.entries(SYSTEMS)) {
   materials[id] = [];
   for (let i = 0; i < SHADES; i += 1) {
     const color = new THREE.Color(system.color);
-    color.offsetHSL(0, 0, (i - (SHADES - 1) / 2) * 0.028);
+    color.offsetHSL(0, 0, (i - (SHADES - 1) / 2) * 0.032);
     materials[id].push(new THREE.MeshStandardMaterial({
       color,
       roughness: 0.62,
@@ -83,6 +84,40 @@ for (const [id, system] of Object.entries(SYSTEMS)) {
     }));
   }
 }
+
+// The muscles carry the fibres of a real histological photograph of muscle tissue
+// (textures/muscle-fibres.jpg, CC BY-SA 3.0, credited in ATTRIBUTION.md). The photograph
+// is H&E stained, so its magenta tones become a grey detail map: each structure keeps its
+// own colour and the fibres show as light and shade.
+new THREE.TextureLoader().load('textures/muscle-fibres.jpg', (photo) => {
+  const canvas = document.createElement('canvas');
+  canvas.width = photo.image.width;
+  canvas.height = photo.image.height;
+  const context = canvas.getContext('2d');
+  context.drawImage(photo.image, 0, 0);
+  const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    const grey = (0.3 * pixels.data[i] + 0.59 * pixels.data[i + 1] + 0.11 * pixels.data[i + 2]) / 255;
+    const value = Math.round(255 * (0.64 + 0.36 * grey));
+    pixels.data[i] = value;
+    pixels.data[i + 1] = value;
+    pixels.data[i + 2] = value;
+  }
+  context.putImageData(pixels, 0, 0);
+
+  const detail = new THREE.CanvasTexture(canvas);
+  detail.wrapS = THREE.RepeatWrapping;
+  detail.wrapT = THREE.RepeatWrapping;
+  detail.colorSpace = THREE.SRGBColorSpace;
+  detail.anisotropy = 4;
+  for (const material of materials.muscular) {
+    material.map = detail;
+    material.bumpMap = detail;
+    material.bumpScale = 0.0015;
+    material.roughnessMap = detail;
+    material.needsUpdate = true;
+  }
+});
 // A structure whose system the export could not name is still shown, in a neutral colour
 const otherMaterial = new THREE.MeshStandardMaterial({ color: 0xa8998a, roughness: 0.62, side: THREE.DoubleSide });
 

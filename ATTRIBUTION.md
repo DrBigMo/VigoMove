@@ -43,6 +43,18 @@ An earlier revision of this interface showed the HuBMAP *3D Reference Organ Set 
 (Kristen Browne and Heidi Schlehlein, CC BY 4.0, DOI 10.48539/HBM352.BTSQ.586). It is no longer
 used: Z-Anatomy covers far more structures.
 
+## Muscle surface texture
+
+`textures/muscle-fibres.jpg` is a light micrograph of longitudinally sectioned skeletal muscle
+fibres (H&E stain) by Rollroboter, CC BY-SA 3.0, from Wikimedia Commons, resized by Wikimedia.
+
+- File: https://commons.wikimedia.org/wiki/File:Muskel_(_1).jpg
+- License: https://creativecommons.org/licenses/by-sa/3.0/
+
+It is used as a surface detail of the muscle layer only: its magenta stain is turned into a grey
+map in the page, so the structures keep their own colours. The fibre direction is not tied to each
+muscle's own fibre direction.
+
 ## Scope
 
 Z-Anatomy is a reference anatomy of one adult male body. Its authors maintain a to-do list of
