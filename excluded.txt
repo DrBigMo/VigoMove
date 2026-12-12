@@ -1,0 +1,8 @@
+Cochlea.l
+Cochlea.r
+Kidney.l
+Kidney.r
+Renal pelvis.l
+Renal pelvis.r
+Vestibule.l
+Vestibule.r
