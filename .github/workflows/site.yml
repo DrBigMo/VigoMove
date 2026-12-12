@@ -8,6 +8,7 @@ on:
       - '**/*.js'
       - '**/*.html'
       - '**/*.css'
+      - '.github/workflows/site.yml'
   workflow_dispatch:
 
 jobs:
@@ -26,4 +27,22 @@ jobs:
             cp "$f" "/tmp/$(basename "$f" .js).mjs"
             node --check "/tmp/$(basename "$f" .js).mjs"
             echo "$f ok"
+          done
+
+      # The viewer loads the model from jsDelivr, so this proves the files are reachable there
+      - name: Check the model files are served
+        run: |
+          base=https://cdn.jsdelivr.net/gh/DrBigMo/VigoMove@model-data
+          curl -fsSL "$base/index.json" -o /tmp/index.json
+          node -e '
+            const atlas = require("/tmp/index.json");
+            console.log("structures", atlas.parts.length);
+            for (const [system, info] of Object.entries(atlas.systems)) {
+              console.log(system, info.count, info.files.join(" "));
+            }
+          '
+          for file in $(node -e 'for (const i of Object.values(require("/tmp/index.json").systems)) console.log(i.files.join(" "))'); do
+            code=$(curl -o /dev/null -s -w '%{http_code}' -I "$base/$file")
+            echo "$file $code"
+            [ "$code" = "200" ] || exit 1
           done
