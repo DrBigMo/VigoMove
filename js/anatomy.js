@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { loadAtlas } from './atlas.js';
 
 // Systems of the Z-Anatomy model: Persian name, colour and description.
@@ -39,29 +40,43 @@ const infoDesc = document.getElementById('info-desc');
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
 viewer.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
+// A soft room environment shades the curved surfaces, so they read as anatomy and not as plastic
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
 const camera = new THREE.PerspectiveCamera(30, 1, 0.02, 50);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.8));
-const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 0.7));
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
 keyLight.position.set(2, 3, 4);
-const fillLight = new THREE.DirectionalLight(0xffffff, 0.8);
+const fillLight = new THREE.DirectionalLight(0xffffff, 0.7);
 fillLight.position.set(-3, 1, -2);
-scene.add(keyLight, fillLight);
+const rimLight = new THREE.DirectionalLight(0xffffff, 0.5);
+rimLight.position.set(0, 1, -4);
+scene.add(keyLight, fillLight, rimLight);
 
 const root = new THREE.Group();
 scene.add(root);
 
 const materials = {};
 for (const [id, system] of Object.entries(SYSTEMS)) {
-  materials[id] = new THREE.MeshStandardMaterial({ color: system.color, roughness: 0.55, metalness: 0 });
+  materials[id] = new THREE.MeshStandardMaterial({
+    color: system.color,
+    roughness: 0.62,
+    metalness: 0,
+    envMapIntensity: 0.7,
+    side: THREE.DoubleSide,
+  });
 }
 // A structure whose system the export could not name is still shown, in a neutral colour
-const otherMaterial = new THREE.MeshStandardMaterial({ color: 0xa8998a, roughness: 0.55, metalness: 0 });
+const otherMaterial = new THREE.MeshStandardMaterial({ color: 0xa8998a, roughness: 0.62, side: THREE.DoubleSide });
 const materialFor = (system) => materials[system] || otherMaterial;
 const highlight = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0x3a2a00, roughness: 0.4 });
 

@@ -3,6 +3,7 @@
 # Writes one GLB per body system, index.json (each exported structure and its system)
 # and excluded.txt (structures left out because Z-Anatomy licenses them for non-commercial use only).
 
+import bmesh
 import json
 import os
 import re
@@ -65,6 +66,24 @@ def system_for(collection_name, object_name):
     return None
 
 
+def smooth(obj):
+    """Welds the source model's seams and shades the surface smooth.
+
+    The source meshes are cut into patches whose edges do not share vertices, so without
+    welding the surface stays visibly faceted however it is shaded. The model is in meters,
+    so 0.1 mm is well below any real anatomical gap.
+    """
+    mesh = obj.data
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0001)
+    bm.to_mesh(mesh)
+    bm.free()
+    for polygon in mesh.polygons:
+        polygon.use_smooth = True
+    mesh.update()
+
+
 systems = {}
 parts = []
 excluded = []
@@ -82,6 +101,7 @@ for obj in bpy.data.objects:
     if NON_COMMERCIAL.search(obj.name):
         excluded.append(obj.name.strip())
         continue
+    smooth(obj)
     systems.setdefault(system, []).append(obj)
     parts.append({"id": obj.name, "name": obj.name.strip(), "system": system})
 
