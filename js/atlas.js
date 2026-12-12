@@ -59,8 +59,9 @@ export async function loadAtlas(materialFor, onAtlas, onProgress, onSystem) {
         const name = node.name.trim();
         const part = parts.get(name)
           || { id: name, name: name.replace(/_\d+$/, ''), system };
-        node.material = materialFor(part.system);
+        node.material = materialFor(part.system, part.id);
         node.userData.part = part;
+        node.userData.material = node.material;
         node.userData.box = new THREE.Box3().setFromObject(node);
         meshes.push(node);
       });

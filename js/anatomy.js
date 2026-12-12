@@ -65,19 +65,39 @@ scene.add(keyLight, fillLight, rimLight);
 const root = new THREE.Group();
 scene.add(root);
 
+// Neighbouring structures get slightly different tones of their system's colour, so the
+// boundary between two muscles stays readable instead of merging into one mass
+const SHADES = 8;
 const materials = {};
 for (const [id, system] of Object.entries(SYSTEMS)) {
-  materials[id] = new THREE.MeshStandardMaterial({
-    color: system.color,
-    roughness: 0.62,
-    metalness: 0,
-    envMapIntensity: 0.7,
-    side: THREE.DoubleSide,
-  });
+  materials[id] = [];
+  for (let i = 0; i < SHADES; i += 1) {
+    const color = new THREE.Color(system.color);
+    color.offsetHSL(0, 0, (i - (SHADES - 1) / 2) * 0.028);
+    materials[id].push(new THREE.MeshStandardMaterial({
+      color,
+      roughness: 0.62,
+      metalness: 0,
+      envMapIntensity: 0.7,
+      side: THREE.DoubleSide,
+    }));
+  }
 }
 // A structure whose system the export could not name is still shown, in a neutral colour
 const otherMaterial = new THREE.MeshStandardMaterial({ color: 0xa8998a, roughness: 0.62, side: THREE.DoubleSide });
-const materialFor = (system) => materials[system] || otherMaterial;
+
+function hash(text) {
+  let value = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    value = (value * 31 + text.charCodeAt(i)) % 1000003;
+  }
+  return value;
+}
+
+function materialFor(system, id) {
+  const shades = materials[system];
+  return shades ? shades[hash(id) % shades.length] : otherMaterial;
+}
 const highlight = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0x3a2a00, roughness: 0.4 });
 
 let meshes = [];
@@ -199,7 +219,7 @@ function updateFocus() {
 }
 
 function select(mesh) {
-  if (selected) selected.material = materialFor(selected.userData.part.system);
+  if (selected) selected.material = selected.userData.material;
   selected = mesh;
   markActive(mesh ? mesh.userData.part.id : null);
   if (!mesh) {
