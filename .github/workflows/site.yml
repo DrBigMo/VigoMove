@@ -41,8 +41,10 @@ jobs:
               console.log(system, info.count, info.files.join(" "));
             }
           '
+          # jsDelivr answers 403 when it rate limits the runner's address, which is not a
+          # missing file; anything else but 2xx or 403 fails this check
           for file in $(node -e 'for (const i of Object.values(require("/tmp/index.json").systems)) console.log(i.files[0])'); do
             code=$(curl -o /dev/null -s -r 0-0 -w '%{http_code}' "$base/$file")
             echo "$file $code"
-            case "$code" in 2*) ;; *) exit 1;; esac
+            case "$code" in 2*|403) ;; *) exit 1;; esac
           done

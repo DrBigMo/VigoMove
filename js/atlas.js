@@ -18,6 +18,18 @@ function order(system) {
   return index === -1 ? FIRST.length : index;
 }
 
+// The CDN answers 403 when it rate limits a connection, so a file is asked for up to three times
+async function loadFile(loader, file) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await loader.loadAsync(MODEL_DIR + file);
+    } catch (error) {
+      if (attempt >= 3) throw new Error('Anatomy file could not be loaded. Please reload the page.');
+      await new Promise((resolve) => setTimeout(resolve, 700 * attempt));
+    }
+  }
+}
+
 // Loads the model system by system, handing each one over as it arrives.
 export async function loadAtlas(materialFor, onAtlas, onProgress, onSystem) {
   const response = await fetch(MODEL_DIR + 'index.json');
@@ -36,7 +48,7 @@ export async function loadAtlas(materialFor, onAtlas, onProgress, onSystem) {
     const scenes = [];
     const meshes = [];
     for (const file of info.files) {
-      const gltf = await loader.loadAsync(MODEL_DIR + file);
+      const gltf = await loadFile(loader, file);
       onProgress(++done, total);
       const scene = gltf.scene;
       scene.updateMatrixWorld(true);
