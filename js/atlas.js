@@ -42,9 +42,11 @@ export async function loadAtlas(materialFor, onAtlas, onProgress, onSystem) {
       scene.updateMatrixWorld(true);
       scene.traverse((node) => {
         if (!node.isMesh) return;
-        // A structure exported as several primitives keeps its name with a suffix
-        const part = parts.get(node.name)
-          || { id: node.name, name: node.name.replace(/_\d+$/, ''), system };
+        // Blender keeps the model's leading spaces in some names, and a structure exported
+        // as several primitives keeps its name with a suffix
+        const name = node.name.trim();
+        const part = parts.get(name)
+          || { id: name, name: name.replace(/_\d+$/, ''), system };
         node.material = materialFor(part.system);
         node.userData.part = part;
         node.userData.box = new THREE.Box3().setFromObject(node);

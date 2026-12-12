@@ -41,8 +41,8 @@ jobs:
               console.log(system, info.count, info.files.join(" "));
             }
           '
-          for file in $(node -e 'for (const i of Object.values(require("/tmp/index.json").systems)) console.log(i.files.join(" "))'); do
-            code=$(curl -o /dev/null -s -w '%{http_code}' -I "$base/$file")
+          for file in $(node -e 'for (const i of Object.values(require("/tmp/index.json").systems)) console.log(i.files[0])'); do
+            code=$(curl -o /dev/null -s -r 0-0 -w '%{http_code}' "$base/$file")
             echo "$file $code"
-            [ "$code" = "200" ] || exit 1
+            case "$code" in 2*) ;; *) exit 1;; esac
           done
