@@ -1,0 +1,6 @@
+source/unzipped/Z-Anatomy/Anatomy-shortcuts.py
+source/unzipped/Z-Anatomy/Anatomy_Bright.xml
+source/unzipped/Z-Anatomy/Anatomy_Dark.xml
+source/unzipped/Z-Anatomy/Startup.blend
+source/unzipped/Z-Anatomy/__init__.py
+source/unzipped/Z-Anatomy/splash.png
