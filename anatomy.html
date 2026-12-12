@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ماژول آناتومی سه‌بعدی | VigoMove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">VigoMove</a>
+    <nav>
+      <a href="index.html">خانه</a>
+      <a href="anatomy.html" aria-current="page">آناتومی</a>
+    </nav>
+  </header>
+
+  <main class="anatomy">
+    <div class="anatomy-toolbar">
+      <div class="layers" id="layers"></div>
+      <div class="view-buttons">
+        <button type="button" id="view-front">نمای جلو</button>
+        <button type="button" id="view-back">نمای پشت</button>
+        <button type="button" id="view-reset">بازنشانی</button>
+      </div>
+    </div>
+
+    <div class="anatomy-body">
+      <section class="viewer" id="viewer" aria-label="نمای سه‌بعدی بدن">
+        <p class="hint" id="status">در حال بارگذاری مدل…</p>
+      </section>
+
+      <aside class="panel">
+        <input type="search" id="search" placeholder="جستجو با نام انگلیسی، مثلاً biceps" dir="ltr">
+        <div class="info" id="info" hidden>
+          <h2 id="info-name" dir="ltr"></h2>
+          <p class="en" id="info-id" dir="ltr"></p>
+          <p class="layer" id="info-system"></p>
+          <p id="info-desc"></p>
+        </div>
+        <div class="list" id="list"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer style="padding: 12px 16px; font-size: 0.85rem; color: #5b6b75; text-align: center;">
+    داده‌های مدل: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a> از مرکز DBCLS، مجوز <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. جزئیات در ATTRIBUTION.md.
+  </footer>
+
+  <script type="module" src="js/anatomy.js"></script>
+</body>
+</html>

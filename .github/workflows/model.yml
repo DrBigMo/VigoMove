@@ -1,0 +1,49 @@
+name: Build anatomy model
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/model.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Blender and unzip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender unzip
+          blender --version
+
+      - name: Download Z-Anatomy (CC BY-SA 4.0)
+        run: |
+          mkdir -p source
+          curl -fL -o source/Z-Anatomy.zip https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/master/Z-Anatomy.zip
+          unzip -q source/Z-Anatomy.zip -d source/unzipped
+
+      - name: Inventory the .blend files
+        run: |
+          mkdir -p inventory
+          find source/unzipped -name '*.blend' | tee inventory/blend-files.txt
+          find source/unzipped -type f | sort > inventory/zip-contents.txt
+          i=0
+          while read -r blend; do
+            i=$((i+1))
+            blender -b "$blend" --python scripts/blend_inventory.py -- "inventory/objects-$i.tsv" || true
+          done < inventory/blend-files.txt
+
+      - name: Commit inventory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add inventory
+          git commit -m "Update Z-Anatomy source inventory" || echo "No changes"
+          git push
