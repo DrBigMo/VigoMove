@@ -106,7 +106,7 @@ export async function loadAtlas(materialFor, onAtlas, onProgress, onSystem) {
           const geometry = node.geometry;
           if (!geometry.boundingSphere) geometry.computeBoundingSphere();
           const radius = Math.max(geometry.boundingSphere.radius, 0.002);
-          const grow = 1 + 0.0012 / radius;
+          const grow = Math.min(1 + 0.0012 / radius, 1.06);
           const outline = new THREE.Mesh(geometry, outlineMaterial);
           outline.scale.setScalar(grow);
           outline.position.copy(geometry.boundingSphere.center).multiplyScalar(1 - grow);
