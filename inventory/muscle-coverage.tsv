@@ -1,0 +1,797 @@
+ta2id	name	covered	matched structure
+1976	Skeletal muscle	yes	Skeletal system.g
+1977	Striated cutaneous muscle	no	
+1978	Striated visceral muscle	no	
+1979	Fusiform muscle	no	
+1980	Flat muscle	no	
+1981	Straight muscle	yes	Straight gyrus (Gyrus rectus).l
+1982	Triangular muscle	yes	Triangular part of inferior frontal gyrus.l
+1983	Quadrate muscle	yes	Quadrate ligament.l
+1984	Two-bellied muscle	no	
+1985	Two-headed muscle	no	
+1986	Three-headed muscle	no	
+1987	Four-headed muscle	no	
+1988	Unipennate muscle	no	
+1989	Bipennate muscle	no	
+1990	Multipennate muscle	no	
+1991	Orbicular muscle	yes	Orbicularis oris muscle.l
+1992	Sphincter muscle	yes	External anal sphincter.l
+1993	Dilator muscle	no	
+1994	Muscle	no	
+1995	Head of muscle	yes	Anterior ligament of fibular head.l
+1996	Belly of muscle	yes	Anterior belly of digastric muscle.l
+1997	Attachment	no	
+1998	Superior attachment	no	
+1999	Inferior attachment	no	
+2000	Medial attachment	no	
+2001	Lateral attachment	no	
+2002	Proximal attachment	no	
+2003	Distal attachment	no	
+2004	Fixed end	no	
+2005	Mobile end	no	
+2006	Muscle fascicle	no	
+2007	Endomysium	no	
+2008	Perimysium	no	
+2009	Epimysium	no	
+2010	Tendon	yes	Calcaneal tendon.l
+2011	Intermediate tendon	yes	Intermediate tendon of digastric muscle.l
+2012	Aponeurosis	yes	Epicranial aponeurosis.l
+2013	Tendinous arch	yes	Tendinous arch of levator ani.l
+2014	Muscular trochlea	no	
+2015	Fasciae	yes	Antebrachial fascia.l
+2016	Fasciae of muscles	yes	Antebrachial fascia.l
+2017	Investing fascia	yes	Investing abdominal fascia.l
+2018	Fascia of individual muscle	no	
+2019	Intermuscular septum	yes	Anterior intermuscular septum of leg.l
+2020	Compartment	no	
+2021	Retinaculum	yes	Extensor retinaculum of wrist.l
+2022	Fasciae of body cavities	no	
+2023	Parietal fascia	no	
+2024	Visceral fascia	no	
+2025	Extraperitoneal fascia	no	
+2026	Extraperitoneal ligament	no	
+2027	Synovial bursae	no	
+2028	Synovial bursa	no	
+2029	Fibrous layer of synovial bursa	no	
+2030	Synovial layer of synovial bursa	no	
+2031	Subcutaneous bursa	yes	Subcutaneous acromial bursa.l
+2032	Submuscular bursa	no	
+2033	Subfascial bursa	no	
+2034	Subtendinous bursa	yes	Inferior subtendinous bursa of biceps femoris muscle.l
+2035	Tendon sheaths	yes	Common flexor tendon sheath.l
+2036	Fibrous sheath	yes	Cruciform part of fibrous sheath of digit of hand.l
+2037	Synovial sheath	yes	Synovial sheaths of digits of hand.l
+2038	Vinculum tendinis	no	
+2039	Cranial part of muscular system	no	
+2040	Muscles of head	yes	Anterior ligament of fibular head.l
+2041	Extra-ocular muscles	no	
+2042	Superior rectus muscle	yes	Superior rectus muscle.l
+2043	Inferior rectus muscle	yes	Inferior rectus muscle.l
+2044	Medial rectus muscle	yes	Medial rectus muscle.l
+2045	Lateral rectus muscle	yes	Lateral rectus muscle.l
+2046	Check ligament of lateral rectus muscle	no	
+2047	Common tendinous ring	yes	Common tendinous ring.l
+2048	Superior oblique muscle	yes	Superior oblique muscle.l
+2049	Trochlea of superior oblique muscle	yes	Trochlea of superior oblique muscle.l
+2050	Tendon sheath of superior oblique muscle	no	
+2051	Inferior oblique muscle	yes	Inferior oblique muscle.l
+2052	Levator palpebrae superioris	yes	Levator palpebrae superioris.l
+2053	Superficial muscles of head	yes	Humero-ulnar head of flexor digitorum superficialis.l
+2054	Epicranius muscle	no	
+2055	Occipitofrontalis muscle	no	
+2056	Frontalis muscle	yes	Frontal bone
+2057	Occipitalis muscle	yes	Anterior occipital sulcus*.l
+2058	Temporoparietalis muscle	yes	Temporoparietalis muscle.l
+2059	Epicranial aponeurosis	yes	Epicranial aponeurosis.l
+2060	Facial muscles	yes	Motor nucleus of facial nerve.l
+2061	Procerus muscle	yes	Procerus muscle.l
+2062	Nasalis muscle	yes	Inferior nasal concha bone.l
+2063	Transverse part of nasalis	no	
+2064	Alar part of nasalis muscle	no	
+2065	Depressor septi nasi	yes	Depressor septi nasi.l
+2066	Orbicularis oculi muscle	yes	Orbital part of orbicularis oculi.l
+2067	Palpebral part of orbicularis oculi	yes	Palpebral part of orbicularis oculi.l
+2068	Ciliary bundle of orbicularis oculi	no	
+2069	Deep palpebral part of orbicularis oculi muscle	no	
+2070	Orbital part of orbicularis oculi	yes	Orbital part of orbicularis oculi.l
+2071	Corrugator supercilii	yes	Corrugator supercilii.l
+2072	Depressor supercilii	no	
+2073	Orbicularis oris muscle	yes	Orbicularis oris muscle.l
+2074	Marginal part of orbicularis oris muscle	no	
+2075	Labial part of orbicularis oris muscle	no	
+2076	Depressor anguli oris	yes	Depressor anguli oris.l
+2077	Transversus menti muscle	no	
+2078	Risorius muscle	yes	Risorius muscle.l
+2079	Zygomaticus major muscle	yes	Zygomaticus major muscle.l
+2080	Zygomaticus minor muscle	yes	Zygomaticus minor muscle.l
+2081	Levator labii superioris	yes	Levator labii superioris.l
+2082	Levator nasolabialis	yes	Levator nasolabialis.l
+2083	Depressor labii inferioris	yes	Depressor labii inferioris.l
+2084	Levator anguli oris	yes	Levator anguli oris.l
+2085	Modiolus of angulus oris	no	
+2086	Bucinator	yes	Bucinator node.l
+2087	Mentalis muscle	yes	Mentalis muscle.l
+2088	Extrinsic auricular muscles	no	
+2089	Auricularis anterior muscle	no	
+2090	Auricularis superior muscle	no	
+2091	Auricularis posterior muscle	no	
+2092	Intrinsic auricular muscles	no	
+2093	Helicis major muscle	no	
+2094	Helicis minor muscle	no	
+2095	Tragicus muscle	no	
+2096	(Muscle of terminal notch)	no	
+2097	Pyramidal muscle of auricle	no	
+2098	Antitragicus muscle	yes	Insula (Subcentral gyrus and ant. and post. sulci*).l
+2099	Transverse muscle of auricle	no	
+2100	Oblique muscle of auricle	no	
+2101	Muscles of auditory ossicles	no	
+2102	Tensor tympani	no	
+2103	Stapedius muscle	yes	Stapes.l
+2104	Masticatory muscles	no	
+2105	Masseter	yes	Deep part of masseter.l
+2106	Superficial part of masseter	yes	Superficial part of masseter.l
+2107	Deep part of masseter	yes	Deep part of masseter.l
+2108	Temporalis muscle	yes	Inferior temporal gyrus.l
+2109	Lateral pterygoid muscle	yes	Inferior head of lateral pterygoid muscle.l
+2110	Superior head of lateral pterygoid muscle	yes	Superior head of lateral pterygoid muscle.l
+2111	Inferior head of lateral pterygoid muscle	yes	Inferior head of lateral pterygoid muscle.l
+2112	(Pterygoideus proprius muscle)	no	
+2113	Medial pterygoid muscle	yes	Medial pterygoid muscle.l
+2114	Deep head of medial pterygoid muscle	no	
+2115	Superficial head of medial pterygoid muscle	no	
+2116	Muscles of tongue	yes	Tongue
+2117	Genioglossus muscle	yes	Genioglossus muscle.l
+2118	Hyoglossus muscle	yes	Hyoglossus muscle.l
+2119	Chondroglossus muscle	no	
+2120	Ceratoglossus muscle	no	
+2121	Styloglossus muscle	no	
+2122	Superior longitudinal lingual muscle	no	
+2123	Inferior longitudinal lingual muscle	no	
+2124	Transversus linguae muscle	no	
+2125	Verticalis linguae muscle	no	
+2126	Muscles of soft palate (part of muscular system)	no	
+2127	Palatine aponeurosis	no	
+2128	Levator veli palatini	no	
+2129	Tensor veli palatini	no	
+2130	Musculus uvulae	yes	Uvula of palate
+2131	Palatoglossus muscle	no	
+2132	Palatopharyngeus muscle	yes	Palatopharyngeus muscle.l
+2133	Anterior fascicle of palatopharyngeus muscle	no	
+2134	Posterior fascicle of palatopharyngeus muscle	no	
+2135	Fasciae of head	no	
+2136	Masseteric fascia	yes	Masseteric fascia.l
+2137	Parotid fascia	no	
+2138	Temporal fascia	yes	Superficial layer of temporal fascia.l
+2139	Superficial layer of temporal fascia	yes	Superficial layer of temporal fascia.l
+2140	Deep layer of temporal fascia	no	
+2141	Buccal fat pad	no	
+2142	Juxta-oral organ	no	
+2143	Bursae of head	no	
+2144	Bursa of tensor veli palatini	no	
+2145	Cervical part of muscular system	no	
+2146	Muscles of neck	no	
+2147	Platysma	yes	Platysma.l
+2148	Longus colli muscle	yes	Longus colli muscle.l
+2149	Longus capitis muscle	yes	Longus capitis muscle.l
+2150	Rectus anterior capitis muscle	yes	Rectus anterior capitis muscle.l
+2151	Rectus lateralis capitis muscle	yes	Rectus lateralis capitis muscle.l
+2152	Scalenus anterior muscle	yes	Scalenus anterior muscle.l
+2153	Scalenus medius muscle	yes	Scalenus medius muscle.l
+2154	Scalenus posterior muscle	yes	Scalenus posterior muscle.l
+2155	(Scalenus minimus muscle)	no	
+2156	Sternocleidomastoid muscle	yes	Sternocleidomastoid muscle.l
+2157	Sternal head of sternocleidomastoid muscle	no	
+2158	Clavicular head of sternocleidomastoid muscle	no	
+2159	Suprahyoid muscles	no	
+2160	Digastric muscle	yes	Anterior belly of digastric muscle.l
+2161	Anterior belly of digastric muscle	yes	Anterior belly of digastric muscle.l
+2162	Intermediate tendon of digastric muscle	yes	Intermediate tendon of digastric muscle.l
+2163	Posterior belly of digastric muscle	yes	Posterior belly of digastric muscle.l
+2164	Stylohyoid muscle	yes	Stylohyoid ligament.l
+2165	Mylohyoid muscle	yes	Mylohyoid muscle.l
+2166	Geniohyoid muscle	yes	Geniohyoid muscle.l
+2167	Infrahyoid muscles	yes	Infra-auricular nodes.l
+2168	Sternohyoid muscle	yes	Sternohyoid muscle.l
+2169	Omohyoid muscle	yes	Omohyoid muscle.l
+2170	Superior belly of omohyoid	no	
+2171	Intermediate tendon of omohyoid	no	
+2172	Inferior belly of omohyoid muscle	no	
+2173	Sternothyroid muscle	yes	Sternothyroid muscle.l
+2174	Thyrohyoid muscle	yes	External part of thyro-arytenoid muscle.l
+2175	(Levator glandulae thyroideae)	no	
+2176	Pharyngeal muscles	yes	Inferior pharyngeal constrictor.l
+2177	Pharyngeal raphe	no	
+2178	Pterygomandibular raphe	no	
+2179	Superior pharyngeal constrictor	yes	Superior pharyngeal constrictor.l
+2180	Pterygopharyngeal part of superior pharyngeal constrictor	no	
+2181	Buccopharyngeal part of superior pharyngeal constrictor	no	
+2182	Mylopharyngeal part of superior pharyngeal constrictor	no	
+2183	Glossopharyngeal part of superior pharyngeal constrictor	no	
+2184	Middle pharyngeal constrictor	yes	Middle pharyngeal constrictor.l
+2185	Chondropharyngeal part of middle pharyngeal constrictor	no	
+2186	Ceratopharyngeal part of middle pharyngeal constrictor	no	
+2187	Inferior pharyngeal constrictor	yes	Inferior pharyngeal constrictor.l
+2188	Thyropharyngeal part of inferior pharyngeal constrictor	no	
+2189	Cricopharyngeal part of inferior pharyngeal constrictor	no	
+2190	Stylopharyngeus muscle	yes	Stylopharyngeus muscle.l
+2191	Salpingopharyngeus muscle	no	
+2192	Laryngeal muscles	no	
+2193	Cricothyroid muscle	yes	Lateral crico-arytenoid muscle.l
+2194	Straight part of cricothyroid muscle	yes	Straight part of cricothyroid muscle.l
+2195	Oblique part of cricothyroid muscle	yes	Oblique part of cricothyroid muscle.l
+2196	Posterior crico-arytenoid muscle	yes	Posterior crico-arytenoid muscle.l
+2197	(Ceratocricoid muscle)	no	
+2198	Lateral crico-arytenoid muscle	yes	Lateral crico-arytenoid muscle.l
+2199	Thyro-arytenoid muscle	yes	External part of thyro-arytenoid muscle.l
+2200	External part of thyro-arytenoid muscle	yes	External part of thyro-arytenoid muscle.l
+2201	Thyro-epiglottic part of thyro-arytenoid muscle	yes	Thyro-epiglottic part of thyro-arytenoid muscle.l
+2202	Vocalis muscle	no	
+2203	Oblique arytenoid muscle	yes	Ary-epiglottic part of oblique arytenoid muscle.l
+2204	Ary-epiglottic part of oblique arytenoid muscle	yes	Ary-epiglottic part of oblique arytenoid muscle.l
+2205	Transverse arytenoid muscle	yes	Transverse arytenoid muscle
+2206	Cervical fasciae	yes	Superficial investing cervical fascia.l
+2207	Superficial investing cervical fascia	yes	Superficial investing cervical fascia.l
+2208	Suprasternal space	no	
+2209	Fascia of infrahyoid muscles	no	
+2210	Visceral cervical fascia	no	
+2211	Buccopharyngeal fascia	no	
+2212	Pretracheal fascia	no	
+2213	Suspensory ligament of thyroid gland	no	
+2214	Carotid sheath	no	
+2215	Deep investing cervical fascia	no	
+2216	Prevertebral fascia	no	
+2217	Alar fascia	no	
+2218	Scalene fascia	no	
+2219	Nuchal fascia	no	
+2220	Cervical bursae	no	
+2221	Subcutaneous bursa of laryngeal prominence	no	
+2222	Infrahyoid bursa	no	
+2223	Retrohyoid bursa	no	
+2224	Dorsal part of muscular system	no	
+2225	Hypaxial muscles of back	no	
+2226	Trapezius muscle	yes	Ascending part of trapezius muscle.l
+2227	Descending part of trapezius muscle	yes	Descending part of trapezius muscle.l
+2228	Transverse part of trapezius muscle	yes	Transverse part of trapezius muscle.l
+2229	Ascending part of trapezius muscle	yes	Ascending part of trapezius muscle.l
+2230	(Transversus nuchae muscle)	no	
+2231	Latissimus dorsi muscle	yes	Latissimus dorsi muscle.l
+2232	Rhomboid major muscle	yes	Rhomboid major muscle.l
+2233	Rhomboid minor muscle	yes	Rhomboid minor muscle.l
+2234	Levator scapulae	yes	Levator scapulae.l
+2235	Serratus posterior inferior muscle	yes	Serratus posterior inferior muscle.l
+2236	Serratus posterior superior muscle	yes	Serratus posterior superior muscle.l
+2237	Anterior intertransversarii colli muscles	no	
+2238	Lateral posterior intertransversarii colli muscles	no	
+2239	Lateral intertransversarii lumborum muscles	yes	Dorsal parts of lateral intertransversarii lumborum muscles.l
+2240	Dorsal parts of lateral intertransversarii lumborum muscles	yes	Dorsal parts of lateral intertransversarii lumborum muscles.l
+2241	Ventral parts of lateral intertransversarii lumborum muscles	yes	Ventral parts of lateral intertransversarii lumborum muscles.l
+2242	Thoracolumbar fascia	yes	Anterior layer of thoracolumbar fascia.l
+2243	Posterior layer of thoracolumbar fascia	yes	Posterior layer of thoracolumbar fascia.l
+2244	Thoracolumbar aponeurosis	no	
+2245	Middle layer of thoracolumbar fascia	yes	Middle layer of thoracolumbar fascia.l
+2246	Anterior layer of thoracolumbar fascia	yes	Anterior layer of thoracolumbar fascia.l
+2247	Epaxial muscles	no	
+2248	Suboccipital muscles	no	
+2249	Rectus posterior major capitis muscle	yes	Rectus posterior major capitis muscle.l
+2250	Rectus posterior minor capitis muscle	yes	Rectus posterior minor capitis muscle.l
+2251	Obliquus superior capitis muscle	yes	Obliquus superior capitis muscle.l
+2252	Obliquus inferior capitis muscle	yes	Obliquus inferior capitis muscle.l
+2253	Suboccipital triangle	no	
+2254	Erector spinae	no	
+2255	Erector spinae aponeurosis	no	
+2256	Intermuscular septum of erector spinae	no	
+2257	Iliocostalis muscles	yes	Iliocostalis colli muscle
+2258	Iliocostalis lumborum muscle	yes	Iliocostalis lumborum muscle.l
+2260	Iliocostalis thoracis muscle	yes	Iliocostalis thoracis muscle.l
+2261	Iliocostalis colli muscle	yes	Iliocostalis colli muscle
+2262	Longissimus muscles	yes	Levatores longi costarum.l
+2263	Longissimus thoracis muscle	yes	Longissimus thoracis muscle.l
+2264	Lumbar part of longissimus thoracis muscle	no	
+2265	Longissimus colli muscle	yes	Longissimus colli muscle.l
+2266	Longissimus capitis muscle	yes	Longissimus capitis muscle.l
+2267	Spinalis muscles	yes	Anterior horn of spinal cord
+2268	Spinalis thoracis muscle	yes	Spinalis thoracis muscle.l
+2269	Spinalis colli muscle	yes	Spinalis colli muscle.l
+2270	Spinalis capitis muscle	yes	Spinalis capitis muscle.l
+2271	Spinotransversales muscles	no	
+2272	Splenius muscles	yes	Splenius capitis muscle.l
+2273	Splenius capitis muscle	yes	Splenius capitis muscle.l
+2274	Splenius colli muscle	yes	Splenius colli muscle.l
+2275	Transversospinal muscles	no	
+2276	Multifidus muscles	yes	Multifidus colli muscle.l
+2277	Multifidus lumborum muscle	yes	Multifidus lumborum muscle.l
+2278	Multifidus thoracis muscle	yes	Multifidus thoracis muscle.l
+2279	Multifidus colli muscle	yes	Multifidus colli muscle.l
+2280	Semispinalis muscles	yes	Semispinalis colli muscle.l
+2281	Semispinalis thoracis muscle	yes	Semispinalis thoracis muscle.l
+2282	Semispinalis colli muscle	yes	Semispinalis colli muscle.l
+2283	Semispinalis capitis muscle	no	
+2284	Rotatores	yes	Rotatores.l
+2285	(Rotatores lumborum)	no	
+2286	Rotatores thoracis	no	
+2287	Long rotatores	no	
+2288	Short rotatores	no	
+2289	(Rotatores colli)	no	
+2290	Interspinales muscles	yes	Interspinales colli muscles.l
+2291	Interspinales lumborum muscles	yes	Interspinales lumborum muscles.l
+2292	Interspinales thoracis muscles	yes	Interspinales thoracis muscles.l
+2293	Interspinales colli muscles	yes	Interspinales colli muscles.l
+2294	Intertransversarii muscles	yes	Dorsal parts of lateral intertransversarii lumborum muscles.l
+2295	Medial intertransversarii lumborum muscles	no	
+2296	Thoracic intertransversarii muscles	no	
+2297	Medial posterior intertransversarii colli muscles	no	
+2298	Thoracic part of muscular system	no	
+2299	Muscles of thorax	no	
+2300	(Sternalis muscle)	no	
+2301	Pectoralis major muscle	yes	(Abdominal part of pectoralis major muscle).l
+2302	Clavicular head of pectoralis major muscle	yes	Clavicular head of pectoralis major muscle.l
+2303	Sternocostal head of pectoralis major muscle	yes	Sternocostal head of pectoralis major muscle.l
+2304	(Abdominal part of pectoralis major muscle)	yes	(Abdominal part of pectoralis major muscle).l
+2305	Pectoralis minor muscle	yes	Pectoralis minor muscle.l
+2306	Subclavius muscle	yes	Subclavius muscle.l
+2307	Serratus anterior muscle	yes	Serratus anterior muscle.l
+2308	Levatores costarum	yes	Levatores breves costarum.l
+2309	Levatores longi costarum	yes	Levatores longi costarum.l
+2310	Levatores breves costarum	yes	Levatores breves costarum.l
+2311	External intercostal muscles	yes	External intercostal membrane.l
+2312	Internal intercostal muscles	yes	Internal intercostal membrane.l
+2313	Innermost intercostal muscles	yes	Innermost intercostal muscles.l
+2314	Subcostal muscles	no	
+2315	Transversus thoracis muscle	yes	Transversus thoracis muscle.l
+2316	Fasciae of thorax	no	
+2317	Pectoral fascia	yes	Pectoral fascia.l
+2318	Clavipectoral fascia	yes	Clavipectoral fascia.l
+2319	Costocoracoid ligament	no	
+2320	Costocoracoid membrane	no	
+2321	Suspensory ligament of axilla	no	
+2322	Thoracic fascia	no	
+2323	Endothoracic fascia	no	
+2324	Suprapleural membrane	no	
+2325	Phrenicopleural fascia	no	
+2326	Superior phrenico-oesophageal ligament	no	
+2327	Diaphragm	yes	Diaphragm
+2328	Right hemidiaphragm	no	
+2329	Left hemidiaphragm	no	
+2330	Muscle of right hemidiaphragm	no	
+2331	Right lumbar part of diaphragm	no	
+2332	Right crus of diaphragm	no	
+2333	Right hiatus for thoracic splanchnic nerves	no	
+2334	Right medial arcuate ligament	no	
+2335	Right lateral arcuate ligament	no	
+2336	Right costal part of diaphragm	no	
+2337	Right sternal part of diaphragm	no	
+2338	Right sternocostal triangle	no	
+2339	Right lumbocostal triangle	no	
+2340	Central tendon	no	
+2341	Caval foramen	no	
+2342	Aortic hiatus	no	
+2343	Median arcuate ligament	no	
+2344	Oesophageal hiatus	no	
+2345	Muscle of left hemidiaphragm	no	
+2346	Left lumbar part of diaphragm	no	
+2347	Left crus of diaphragm	no	
+2348	Left hiatus for thoracic splanchnic nerves	no	
+2349	Left medial arcuate ligament	no	
+2350	Left lateral arcuate ligament	no	
+2351	Left costal part of diaphragm	no	
+2352	Left sternal part of diaphragm	no	
+2353	Left sternocostal triangle	no	
+2354	Left lumbocostal triangle	no	
+2355	Abdominal part of muscular system	no	
+2356	Muscles of abdomen	yes	Tendon sheath - abd. pollicis longus - ext. pollicis brevis.l
+2357	Rectus abdominis muscle	yes	Rectus abdominis muscle.l
+2358	Tendinous intersections	no	
+2359	Rectus sheath	no	
+2360	Anterior layer of rectus sheath	no	
+2361	Posterior layer of rectus sheath	no	
+2362	Arcuate line of rectus sheath	no	
+2363	Pyramidalis muscle	yes	Pyramid of medulla oblongata.l
+2364	External abdominal oblique muscle	yes	External abdominal oblique muscle.l
+2365	Inguinal ligament	yes	Inguinal ligament.l
+2366	Lacunar ligament	no	
+2367	Pectineal ligament	no	
+2368	Reflected inguinal ligament	no	
+2369	Superficial inguinal ring	no	
+2370	Medial crus of superficial inguinal ring	no	
+2371	Lateral crus of superficial inguinal ring	no	
+2372	Intercrural fibres	no	
+2373	Internal abdominal oblique muscle	yes	Internal abdominal oblique muscle.l
+2374	Cremaster	no	
+2375	Transversus abdominis muscle	yes	Transversus abdominis muscle.l
+2376	Inguinal falx	no	
+2377	Linea alba	yes	Linea alba
+2378	Umbilical ring	no	
+2379	Posterior attachment of linea alba	no	
+2380	Semilunar line	no	
+2381	Inguinal canal	no	
+2382	Quadratus lumborum muscle	yes	Quadratus lumborum muscle.l
+2383	Fasciae of abdomen	no	
+2384	Investing abdominal fascia	yes	Investing abdominal fascia.l
+2385	Endo-abdominal fascia	no	
+2386	Iliopsoas fascia	yes	Iliopsoas fascia.l
+2387	Psoas fascia	no	
+2388	Iliac fascia	no	
+2389	Transversalis fascia	yes	Transversalis fascia
+2390	Deep inguinal ring	no	
+2391	Interfoveolar ligament	no	
+2392	Iliopubic tract	no	
+2393	Umbilical fascia	no	
+2394	Diaphragmatic fascia	yes	Diaphragmatic fascia
+2395	Inferior phrenico-oesophageal ligament	no	
+2396	Pelvic part of muscular system	no	
+2397	Muscles of pelvis	yes	Pelvic inlet.j
+2398	Perineal body	no	
+2399	Postanal septum	no	
+2400	Raphe of pelvic diaphragm	no	
+2401	Anococcygeal ligament	no	
+2402	Pelvic diaphragm	no	
+2403	Levator ani	yes	Tendinous arch of levator ani.l
+2404	Iliococcygeus muscle	yes	Iliococcygeus muscle.l
+2405	Pubococcygeus muscle	yes	Pubo-analis muscle.l
+2406	Pubo-analis muscle	yes	Pubo-analis muscle.l
+2407	Puboperinealis muscle	yes	Pubo-analis muscle.l
+2408	Puboprostaticus muscle	yes	Pubo-analis muscle.l
+2409	Pubovaginalis muscle	yes	Pubo-analis muscle.l
+2410	Urogenital hiatus	no	
+2411	Anorectal hiatus	no	
+2412	Coccygeus muscle	yes	Coccygeus muscle.l
+2413	Perineal muscles	no	
+2414	Muscles of urogenital triangle	no	
+2415	Superficial perineal space	no	
+2416	Superficial transverse perineal muscle	no	
+2417	Ischiocavernosus muscle	no	
+2418	Bulbospongiosus muscle	no	
+2419	Deep perineal space	no	
+2420	Deep transverse perineal muscle	no	
+2421	Male external urethral sphincter (part of muscular system)	no	
+2422	Female external urethral sphincter (muscular system)	no	
+2423	Compressor urethrae	no	
+2424	Sphincter urethrovaginalis	no	
+2425	Muscle of anal triangle	no	
+2426	External anal sphincter	yes	External anal sphincter.l
+2427	Subcutaneous part of external anal sphincter	no	
+2428	Superficial part of external anal sphincter	no	
+2429	Deep part of external anal sphincter	no	
+2430	Pelvic fasciae	no	
+2431	Parietal pelvic fascia	no	
+2432	Obturator fascia	no	
+2433	Supradiaphragmatic part of obturator fascia	no	
+2434	Tendinous arch of levator ani	yes	Tendinous arch of levator ani.l
+2435	Infradiaphragmatic part of obturator fascia	no	
+2436	Pudendal canal	no	
+2437	Piriformis fascia	yes	Piriformis fascia.l
+2438	Superior fascia of pelvic diaphragm	no	
+2439	Tendinous arch of pelvic fascia	no	
+2440	Inferior fascia of pelvic diaphragm	no	
+2441	Presacral fascia	no	
+2442	Rectosacral fascia	no	
+2443	Perineal fascia	no	
+2444	Perineal membrane	no	
+2445	Transverse perineal ligament	no	
+2446	Ischio-anal fossa	no	
+2447	Fat body of ischio-anal fossa	no	
+2448	Anterior recess of ischio-anal fossa	no	
+2449	Muscular system of upper limb	no	
+2450	Muscles of upper limb	no	
+2451	Scapulohumeral muscles	no	
+2452	Deltoid muscle	yes	Acromial part of deltoid muscle.l
+2453	Clavicular part of deltoid muscle	yes	Clavicular part of deltoid muscle.l
+2454	Acromial part of deltoid muscle	yes	Acromial part of deltoid muscle.l
+2455	Scapular spinal part of deltoid muscle	yes	Scapular spinal part of deltoid muscle.l
+2456	Rotator cuff muscles	no	
+2457	Supraspinatus muscle	yes	Supraspinatus muscle.l
+2458	Infraspinatus muscle	yes	Infra-auricular nodes.l
+2459	Teres minor muscle	yes	Teres minor muscle.l
+2460	Subscapularis muscle	yes	Subscapularis muscle.l
+2461	Musculotendinous cuff	no	
+2462	Teres major muscle	yes	Subtendinous bursa of teres major muscle.l
+2463	Anterior compartment of arm	no	
+2464	Biceps brachii muscle	yes	Long head of biceps brachii.l
+2465	Long head of biceps brachii	yes	Long head of biceps brachii.l
+2466	Short head of biceps brachii	yes	Short head of biceps brachii.l
+2467	Bicipital aponeurosis	no	
+2468	Coracobrachialis muscle	yes	Coraco-acromial ligament.l
+2469	Brachialis muscle	yes	Brachial fascia.l
+2470	Posterior compartment of arm	no	
+2471	Triceps brachii muscle	yes	Lateral head of triceps brachii.l
+2472	Long head of triceps brachii	yes	Long head of triceps brachii.l
+2473	Lateral head of triceps brachii	yes	Lateral head of triceps brachii.l
+2474	Medial head of triceps brachii	yes	Medial head of triceps brachii.l
+2475	Articularis cubiti muscle	no	
+2476	Anterior compartment of forearm	no	
+2477	Superficial part of anterior compartment of forearm	no	
+2478	Pronator teres	yes	Deep head of pronator teres.l
+2479	Superficial head of pronator teres	yes	Superficial head of pronator teres.l
+2480	Deep head of pronator teres	yes	Deep head of pronator teres.l
+2481	Flexor carpi radialis	yes	Flexor carpi radialis.l
+2482	Palmaris longus muscle	yes	Palmaris longus muscle.l
+2483	Flexor carpi ulnaris	yes	Humeral head of flexor carpi ulnaris.l
+2484	Humeral head of flexor carpi ulnaris	yes	Humeral head of flexor carpi ulnaris.l
+2485	Ulnar head of flexor carpi ulnaris	yes	Humeral head of flexor carpi ulnaris.l
+2486	Flexor digitorum superficialis	yes	Humero-ulnar head of flexor digitorum superficialis.l
+2487	Humero-ulnar head of flexor digitorum superficialis	yes	Humero-ulnar head of flexor digitorum superficialis.l
+2488	Radial head of flexor digitorum superficialis	yes	Radial head of flexor digitorum superficialis.l
+2489	Common flexor tendon	yes	Common flexor tendon sheath.l
+2490	Deep part of anterior compartment of forearm	no	
+2491	Flexor digitorum profundus	yes	Flexor digitorum profundus.l
+2492	Flexor pollicis longus	yes	Flexor pollicis longus.l
+2493	Pronator quadratus	yes	Pronator quadratus.l
+2494	Posterior compartment of forearm	no	
+2495	Superficial part of posterior compartment of forearm	no	
+2496	Brachioradialis muscle	yes	Brachioradialis muscle.l
+2497	Extensor carpi radialis longus	yes	Extensor carpi radialis longus.l
+2498	Common extensor tendon	no	
+2499	Extensor carpi radialis brevis	yes	Extensor carpi radialis brevis.l
+2500	Extensor digitorum	yes	Extensor digitorum brevis.l
+2501	Intertendinous connections	no	
+2502	Extensor expansion of hand	no	
+2503	Extensor hood	no	
+2504	Central band of extensor expansion of hand	no	
+2505	Collateral bands of extensor expansion of hand	no	
+2506	Extensor digiti minimi	yes	Extensor digiti minimi.l
+2507	Extensor carpi ulnaris	yes	Humeral head of extensor carpi ulnaris.l
+2508	Humeral head of extensor carpi ulnaris	yes	Humeral head of extensor carpi ulnaris.l
+2509	Ulnar head of extensor carpi ulnaris	yes	Humeral head of extensor carpi ulnaris.l
+2510	Anconeus muscle	yes	Anconeus muscle.l
+2511	Deep part of posterior compartment of forearm	no	
+2512	Supinator	yes	Supinator.l
+2513	Humeral head of supinator	no	
+2514	Ulnar head of supinator	no	
+2515	Extensor indicis	yes	Extensor indicis.l
+2516	Extensor pollicis longus	yes	Extensor pollicis longus.l
+2517	Abductor pollicis longus	yes	Abductor pollicis longus.l
+2518	Extensor pollicis brevis	yes	Extensor pollicis brevis.l
+2519	Muscles of hand	yes	Abductor digiti minimi of hand.l
+2520	Palmaris brevis muscle	no	
+2521	Abductor pollicis brevis	yes	Abductor pollicis brevis.l
+2522	Flexor pollicis brevis	yes	Deep head of flexor pollicis brevis.l
+2523	Superficial head of flexor pollicis brevis	yes	Superficial head of flexor pollicis brevis.l
+2524	Deep head of flexor pollicis brevis	yes	Deep head of flexor pollicis brevis.l
+2525	Opponens pollicis muscle	yes	Opponens pollicis muscle.l
+2526	Adductor pollicis	yes	Oblique head of adductor pollicis.l
+2527	Oblique head of adductor pollicis	yes	Oblique head of adductor pollicis.l
+2528	Transverse head of adductor pollicis	yes	Transverse head of adductor pollicis.l
+2529	Abductor digiti minimi of hand	yes	Abductor digiti minimi of hand.l
+2530	Flexor digiti minimi of hand	yes	Flexor digiti minimi of hand.l
+2531	Opponens digiti minimi muscle of hand	yes	Opponens digiti minimi muscle of hand.l
+2532	Lumbrical muscles of hand	yes	Lumbrical muscles of hand.l
+2533	Dorsal interossei muscles of hand	yes	Dorsal interossei muscles of hand.l
+2534	Palmar interossei muscles	yes	Palmar interossei muscles.l
+2535	(Pollical palmar interosseus muscle)	no	
+2536	Fasciae of upper limb	no	
+2537	Axillary fascia	no	
+2538	Supraspinatus fascia	no	
+2539	Infraspinatus fascia	no	
+2540	Deltoid fascia	yes	Deltoid fascia.l
+2541	Brachial fascia	yes	Brachial fascia.l
+2542	Medial intermuscular septum of arm	yes	Medial intermuscular septum of arm.l
+2543	Lateral intermuscular septum of arm	yes	Lateral intermuscular septum of arm.l
+2544	Antebrachial fascia	yes	Antebrachial fascia.l
+2545	Palmar carpal ligament	no	
+2546	Extensor retinaculum of wrist	yes	Extensor retinaculum of wrist.l
+2547	Dorsal fascia of hand	yes	Dorsal fascia of hand.l
+2548	Superficial transverse metacarpal ligament	yes	Superficial transverse metacarpal ligament.l
+2549	Palmar aponeurosis	yes	Palmar aponeurosis.l
+2550	Flexor retinaculum of wrist	yes	Flexor retinaculum of wrist.l
+2551	Carpal tunnel	no	
+2552	Ulnar canal	no	
+2553	Tendinous chiasm	no	
+2554	Bursae of upper limb	no	
+2555	Subtendinous bursa of trapezius muscle	yes	Subtendinous bursa of trapezius muscle.l
+2556	(Subcutaneous acromial bursa)	yes	Subcutaneous acromial bursa.l
+2557	Subacromial bursa	yes	Subacromial bursa.l
+2558	Subdeltoid bursa	yes	Subdeltoid bursa.l
+2559	(Coracobrachial bursa)	yes	Coracobrachial bursa.l
+2560	Subtendinous bursa of infraspinatus muscle	yes	Subtendinous bursa of infraspinatus muscle.l
+2561	Subtendinous bursa of subscapularis muscle	no	
+2562	Subtendinous bursa of teres major muscle	yes	Subtendinous bursa of teres major muscle.l
+2563	Subtendinous bursa of latissimus dorsi muscle	no	
+2564	Subcutaneous olecranon bursa	no	
+2565	(Intratendinous olecranon bursa)	no	
+2566	Subtendinous bursa of triceps brachii muscle	yes	Subtendinous bursa of triceps brachii muscle.l
+2567	Bicipitoradial bursa	yes	Bicipitoradial bursa.l
+2568	(Interosseous cubital bursa)	no	
+2569	Tendon sheaths of upper limb	no	
+2570	Intertubercular tendon sheath	yes	Intertubercular tendon sheath.l
+2571	Carpal tendon sheaths	no	
+2572	Palmar carpal tendon sheaths	no	
+2573	Tendon sheath of flexor pollicis longus	yes	Tendon sheath of flexor pollicis longus.l
+2574	Tendon sheath of flexor carpi radialis	yes	Tendon sheath of flexor carpi radialis.l
+2575	Common flexor tendon sheath	yes	Common flexor tendon sheath.l
+2576	Dorsal carpal tendon sheaths	no	
+2577	Tendon sheath - abd. pollicis longus - ext. pollicis brevis	yes	Tendon sheath - abd. pollicis longus - ext. pollicis brevis.l
+2578	Tendon sheath of extensor carpi radialis	yes	Tendon sheath of extensors carpi radialis.l
+2579	Tendon sheath of extensor digiti minimi of the hand	no	
+2580	Tendon sheath of extensor pollicis longus	yes	Tendon sheath - abd. pollicis longus - ext. pollicis brevis.l
+2581	Tendon sheath of extensor digitorum and extensor indicis	yes	Tendon sheath of extensor digitorum and extensor indicis.l
+2582	Tendon sheath of extensor carpi ulnaris	yes	Tendon sheath of extensor carpi ulnaris.l
+2583	Tendon sheaths of digits of hand	no	
+2584	Fibrous sheaths of digits of hand	yes	Cruciform part of fibrous sheath of digit of hand.l
+2585	Annular part of fibrous sheath	no	
+2586	Cruciform part of fibrous sheath	yes	Cruciform part of fibrous sheath of digit of hand.l
+2587	Synovial sheaths of digits of hand	yes	Synovial sheaths of digits of hand.l
+2588	Vincula tendinum of hand	no	
+2589	Vinculum longum	no	
+2590	Vinculum breve	no	
+2591	Muscular system of lower limb	no	
+2592	Muscles of lower limb	no	
+2593	Iliopsoas muscle	yes	Iliopsoas fascia.l
+2594	Iliacus muscle	yes	Anterior sacro-iliac ligament.l
+2595	Psoas major	yes	Psoas major.l
+2596	Psoas minor	no	
+2597	Superficial gluteal muscles	no	
+2598	Gluteus maximus muscle	yes	Gluteus maximus muscle.l
+2599	Gluteus medius muscle	yes	Gluteus medius muscle.l
+2600	Gluteus minimus muscle	yes	Gluteus minimus muscle.l
+2601	Guteal aponeurosis	no	
+2602	Tensor fasciae latae	yes	Tensor fasciae latae.l
+2603	Deep gluteal muscles	no	
+2604	Piriformis muscle	yes	Bursa of piriformis muscle.l
+2605	Obturator internus	yes	Obturator internus.l
+2606	Superior gemellus muscle	yes	Superior gemellus muscle.l
+2607	Inferior gemellus muscle	yes	Inferior gemellus muscle.l
+2608	Quadratus femoris muscle	yes	Quadratus femoris muscle.l
+2609	Anterior compartment of thigh	no	
+2610	Sartorius muscle	yes	Sartorius muscle.l
+2611	Adductor canal	no	
+2612	Pes anserinus	no	
+2613	Quadriceps femoris muscle	no	
+2614	Rectus femoris muscle	yes	Rectus femoris muscle.l
+2615	Straight head of rectus femoris	no	
+2616	Reflected head of rectus femoris	no	
+2617	(Third head of rectus femoris)	no	
+2618	Vastus lateralis muscle	yes	Vastus lateralis muscle.l
+2619	Vastus intermedius muscle	yes	Vastus intermedius muscle.l
+2620	Vastus medialis muscle	yes	Vastus medialis muscle.l
+2621	Tendon of quadriceps femoris muscle	no	
+2622	Patellar ligament	no	
+2623	Medial patellar retinaculum	yes	Medial patellar retinaculum.l
+2624	Lateral patellar retinaculum	yes	Lateral patellar retinaculum.l
+2625	Articularis genus muscle	no	
+2626	Medial compartment of thigh	no	
+2627	Pectineus muscle	yes	Pectineus muscle.l
+2628	Adductor longus	yes	Adductor longus.l
+2629	Adductor brevis	yes	Adductor brevis.l
+2630	Adductor magnus	yes	Adductor magnus.l
+2631	Adductor part of adductor magnus	yes	Adductor magnus.l
+2632	(Adductor minimus)	yes	(Adductor minimus).l
+2633	Ischiocondylar part of adductor magnus	no	
+2634	Adductor hiatus	no	
+2635	Gracilis muscle	yes	Gracilis muscle.l
+2636	Obturator externus	yes	Obturator externus.l
+2637	Posterior compartment of thigh	no	
+2638	Biceps femoris muscle	yes	Inferior subtendinous bursa of biceps femoris muscle.l
+2639	Long head of biceps femoris	yes	Long head of biceps femoris.l
+2640	Short head of biceps femoris	yes	Short head of biceps femoris.l
+2641	Semitendinosus muscle	yes	Semitendinosus muscle.l
+2642	Semimembranosus muscle	yes	Semimembranosus bursa.l
+2643	Anterior compartment of leg	no	
+2644	Tibialis anterior muscle	yes	(Anterior tibial node).l
+2645	Extensor digitorum longus	yes	Extensor digitorum longus.l
+2646	Extensor expansion of foot	no	
+2647	Central band of extensor expansion of foot	no	
+2648	Collateral bands of extensor expansion of foot	no	
+2649	Fibularis tertius muscle	yes	Fibularis tertius muscle.l
+2650	Extensor hallucis longus	yes	Extensor hallucis longus.l
+2651	Lateral compartment of leg	no	
+2652	Fibularis longus muscle	yes	Fibularis longus muscle.l
+2653	Fibularis brevis muscle	yes	Fibularis brevis muscle.l
+2654	Posterior compartment of leg	no	
+2655	Superficial part of posterior compartment of leg	no	
+2656	Triceps surae muscle	no	
+2657	Gastrocnemius muscle	yes	Lateral head of gastrocnemius.l
+2658	Lateral head of gastrocnemius	yes	Lateral head of gastrocnemius.l
+2659	Medial head of gastrocnemius	yes	Medial head of gastrocnemius.l
+2660	Soleus muscle	yes	Soleus muscle.l
+2661	Tendinous arch of soleus muscle	no	
+2662	Calcaneal tendon	yes	Calcaneal tendon.l
+2663	Plantaris muscle	yes	Long plantar ligament.l
+2664	Deep part of posterior compartment of leg	no	
+2665	Popliteus muscle	yes	Popliteus muscle.l
+2666	Tibialis posterior muscle	yes	(Posterior tibial node).l
+2667	Flexor digitorum longus	yes	Flexor digitorum longus.l
+2668	Flexor hallucis longus	yes	Flexor hallucis longus.l
+2669	Muscles of foot	yes	(Opponens digiti minimi muscle of foot).l
+2670	Extensor hallucis brevis	yes	Extensor hallucis brevis.l
+2671	Extensor digitorum brevis	yes	Extensor digitorum brevis.l
+2672	Abductor hallucis	yes	Abductor hallucis.l
+2673	Flexor hallucis brevis	yes	Lateral head of flexor hallucis brevis.l
+2674	Medial head of flexor hallucis brevis	yes	Medial head of flexor hallucis brevis.l
+2675	Lateral head of flexor hallucis brevis	yes	Lateral head of flexor hallucis brevis.l
+2676	Adductor hallucis	yes	Oblique head of adductor hallucis.l
+2677	Oblique head of adductor hallucis	yes	Oblique head of adductor hallucis.l
+2678	Transverse head of adductor hallucis	yes	Transverse head of adductor hallucis.l
+2679	Abductor digiti minimi of foot	yes	Abductor digiti minimi of foot.l
+2680	(Abductor of fifth metatarsal)	no	
+2681	(Opponens digiti minimi muscle of foot)	yes	(Opponens digiti minimi muscle of foot).l
+2682	Flexor digiti minimi of foot	yes	Flexor digiti minimi of foot.l
+2683	Flexor digitorum brevis	yes	Flexor digitorum brevis.l
+2684	Quadratus plantae muscle	yes	Quadratus plantae muscle.l
+2685	Lumbrical muscles of foot	yes	Lumbrical muscles of foot.l
+2686	Dorsal interossei muscles of foot	yes	Dorsal interossei muscles of foot.l
+2687	Plantar interossei muscles	yes	Plantar interossei muscles.l
+2688	Fasciae of lower limb	no	
+2689	Fascia lata	yes	Fascia lata.l
+2690	Iliotibial tract	yes	Iliotibial tract.l
+2691	Lateral femoral intermuscular septum	yes	Lateral femoral intermuscular septum.l
+2692	Medial femoral intermuscular septum	yes	Medial femoral intermuscular septum.l
+2693	Vasto-adductor membrane	no	
+2694	Muscular space	no	
+2695	Iliopectineal arch	yes	Iliopectineal arch.l
+2696	Vascular space	no	
+2697	Femoral sheath	no	
+2698	Femoral canal	no	
+2699	Femoral ring	no	
+2700	Femoral septum	yes	Lateral femoral intermuscular septum.l
+2701	Femoral triangle (part of muscular system)	no	
+2702	Saphenous hiatus	no	
+2703	Falciform margin of saphenous hiatus	no	
+2704	Superior horn of falciform margin	no	
+2705	Inferior horn of falciform margin	no	
+2706	Cribriform fascia	no	
+2707	Popliteal fascia	yes	Popliteal fascia.l
+2708	Crural fascia	yes	Crural fascia.l
+2709	Anterior intermuscular septum of leg	yes	Anterior intermuscular septum of leg.l
+2710	Posterior intermuscular septum of leg	yes	Posterior intermuscular septum of leg.l
+2711	Transverse intermuscular septum of leg	yes	Transverse intermuscular septum of leg.l
+2712	Superior extensor retinaculum of ankle	yes	Superior extensor retinaculum of ankle.l
+2713	Inferior extensor retinaculum of ankle	yes	Inferior extensor retinaculum of ankle.l
+2714	Flexor retinaculum of ankle	yes	Flexor retinaculum of ankle.l
+2715	Superior fibular retinaculum	yes	Superior fibular retinaculum.l
+2716	Inferior fibular retinaculum	yes	Inferior fibular retinaculum.l
+2717	Dorsal fascia of foot	no	
+2718	Plantar aponeurosis	yes	Plantar aponeurosis.l
+2719	Calcaneometatarsal ligament	no	
+2720	Transverse fascicles of plantar aponeurosis	no	
+2721	Superficial transverse metatarsal ligament	yes	Superficial transverse metatarsal ligament.l
+2722	Bursae of lower limb	no	
+2723	Subcutaneous trochanteric bursa	yes	Subcutaneous trochanteric bursa.l
+2724	Trochanteric bursa of gluteus maximus muscle	yes	Trochanteric bursa of gluteus maximus muscle.l
+2725	Trochanteric bursae of gluteus medius muscle	yes	Trochanteric bursa of gluteus medius muscle.l
+2726	Trochanteric bursa of gluteus minimus muscle	yes	Trochanteric bursa of gluteus minimus muscle.l
+2727	Bursa of piriformis muscle	yes	Bursa of piriformis muscle.l
+2728	Sciatic bursa of obturator internus	yes	Sciatic bursa of obturator internus.l
+2729	Subtendinous bursa of obturator internus	yes	Subtendinous bursa of obturator internus.l
+2730	Intermuscular gluteal bursae	yes	Intermuscular gluteal bursae.l
+2731	Sciatic bursa of gluteus maximus muscle	yes	Sciatic bursa of gluteus maximus muscle.l
+2732	(Iliopectineal bursa)	yes	(Iliopectineal bursa).l
+2733	Subtendinous bursa of iliacus muscle	yes	Subtendinous bursa of iliacus muscle.l
+2734	Superior bursa of biceps femoris muscle	yes	Superior bursa of biceps femoris muscle.l
+2735	Subcutaneous prepatellar bursa	yes	Subcutaneous prepatellar bursa.l
+2736	Subfascial prepatellar bursa	no	
+2737	Subtendinous prepatellar bursa	yes	Subtendinous prepatellar bursa.l
+2738	Suprapatellar bursa	yes	Suprapatellar bursa.l
+2739	Subcutaneous infrapatellar bursa	yes	Subcutaneous infrapatellar bursa.l
+2740	Deep infrapatellar bursa	yes	Deep infrapatellar bursa.l
+2741	Subcutaneous bursa of tuberosity of tibia	yes	Subcutaneous bursa of tuberosity of tibia.l
+2742	Subtendinous bursa of sartorius muscle	yes	Subtendinous bursa of sartorius muscle.l
+2743	Anserine bursa	yes	Anserine bursa.l
+2744	Inferior subtendinous bursa of biceps femoris muscle	yes	Inferior subtendinous bursa of biceps femoris muscle.l
+2745	Subpopliteal recess	no	
+2746	Lateral subtendinous bursa of gastrocnemius muscle	yes	Lateral subtendinous bursa of gastrocnemius muscle.l
+2747	Medial subtendinous bursa of gastrocnemius muscle	yes	Medial subtendinous bursa of gastrocnemius muscle.l
+2748	Semimembranosus bursa	yes	Semimembranosus bursa.l
+2749	Subcutaneous bursa of lateral malleolus	yes	Subcutaneous bursa of lateral malleolus.l
+2750	Subcutaneous bursa of medial malleolus	yes	Subcutaneous bursa of medial malleolus.l
+2751	Subtendinous bursa of tibialis anterior	yes	Subtendinous bursa of tibialis anterior.l
+2752	Subcutaneous calcaneal bursa	yes	Subcutaneous calcaneal bursa.l
+2753	Subtendinous calcaneal bursa	yes	Subtendinous calcaneal bursa.l
+2754	Tendon sheaths of lower limb	no	
+2755	Anterior tarsal tendon sheaths	no	
+2756	Tendon sheath of tibialis anterior muscle	yes	Tendon sheath of tibialis anterior.l
+2757	Tendon sheath of extensor hallucis longus	yes	Tendon sheath of extensor hallucis longus.l
+2758	Tendon sheath of extensor digitorum longus	yes	Tendon sheath of extensor digitorum longus.l
+2759	Tibial tarsal tendon sheaths	no	
+2760	Tendon sheath of flexor digitorum longus	yes	Tendon sheath of flexor digitorum longus.l
+2761	Tendon sheath of tibialis posterior muscle	yes	Tendon sheath of tibialis posterior muscle.l
+2762	Tendon sheath of flexor hallucis longus	yes	Tendon sheath of flexor hallucis longus.l
+2763	Fibular tarsal tendon sheaths	no	
+2764	Common tendon sheath of fibularis muscles	yes	Common tendon sheath of fibularis muscles.l
+2765	Plantar tendon sheath of fibularis longus muscle	yes	Plantar tendon sheath of fibularis longus muscle.l
+2766	Tendon sheaths of toes	no	
+2767	Fibrous sheaths of toes	no	
+2768	Annular part of fibrous sheath of digit of foot	no	
+2769	Cruciform part of fibrous sheath of digit of foot	no	
+2770	Synovial sheaths of toes	no	
+2771	Vincula tendinum of foot	no	
+2772	Visceral systems	yes	Visceral systems.g
