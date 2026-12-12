@@ -104,12 +104,16 @@ for system, objects in systems.items():
         obj.hide_render = False
         obj.hide_set(False)
         obj.select_set(True)
+        # Z-Anatomy's material node groups break the glTF exporter, and this interface
+        # colours every structure by body system itself, so the materials are not exported
+        obj.data.materials.clear()
     bpy.context.view_layer.objects.active = objects[0]
     bpy.ops.export_scene.gltf(
         filepath=os.path.join(out_dir, system + ".glb"),
         export_format="GLB",
-        use_selection=True,
+        export_materials="NONE",
         export_apply=True,
+        use_selection=True,
     )
     print(f"Exported {system}: {len(objects)} structures")
 

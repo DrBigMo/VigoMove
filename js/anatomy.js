@@ -152,9 +152,9 @@ function markActive(id) {
 }
 
 function showSystem(id) {
+  if (layerInputs[id]) layerInputs[id].checked = true;
   if (systemsOn.has(id)) return;
   systemsOn.add(id);
-  layerInputs[id].checked = true;
   applyVisibility();
 }
 
