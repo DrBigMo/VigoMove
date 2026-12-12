@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // Loads the Z-Anatomy whole-body model (CC BY-SA 4.0, see ATTRIBUTION.md).
-// index.json lists every exported structure with its body system; each system is one .glb file.
+// index.json lists every exported structure with its body system, and the files each system is
+// exported to: a large system is split over several .glb files of up to 18 MB.
 // The .glb files are too large for this site's own hosting and its publisher rejects .bin files,
 // so .github/workflows/model.yml commits them to the repository's model-data branch, which
 // jsDelivr serves with CORS.
@@ -17,13 +18,14 @@ export async function loadAtlas(materialFor, onProgress) {
 
   const loader = new GLTFLoader();
   const entries = Object.entries(atlas.systems);
+  const total = entries.reduce((sum, [, info]) => sum + info.files.length, 0);
   let done = 0;
 
-  const loaded = await Promise.all(entries.map(async ([system, info]) => {
-    const gltf = await loader.loadAsync(MODEL_DIR + info.file);
-    onProgress(++done, entries.length);
+  const loaded = await Promise.all(entries.flatMap(([system, info]) => info.files.map(async (file) => {
+    const gltf = await loader.loadAsync(MODEL_DIR + file);
+    onProgress(++done, total);
     return { system, scene: gltf.scene };
-  }));
+  })));
 
   const parts = new Map(atlas.parts.map((part) => [part.name, part]));
   const scenes = [];

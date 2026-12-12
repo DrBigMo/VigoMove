@@ -97,7 +97,11 @@ def show_all(layer_collection):
 for child in bpy.context.view_layer.layer_collection.children:
     show_all(child)
 
-for system, objects in systems.items():
+# jsDelivr serves a file only up to 20 MB, so a system larger than this becomes several files
+MAX_BYTES = 18 * 1024 * 1024
+
+def export_objects(objects, path):
+    """Exports the objects to path, splitting them in two while the file stays too large."""
     bpy.ops.object.select_all(action="DESELECT")
     for obj in objects:
         obj.hide_viewport = False
@@ -109,17 +113,34 @@ for system, objects in systems.items():
         obj.data.materials.clear()
     bpy.context.view_layer.objects.active = objects[0]
     bpy.ops.export_scene.gltf(
-        filepath=os.path.join(out_dir, system + ".glb"),
+        filepath=path,
         export_format="GLB",
         export_materials="NONE",
         export_apply=True,
         use_selection=True,
     )
-    print(f"Exported {system}: {len(objects)} structures")
+    # jsDelivr serves a file only up to 20 MB, so a large system becomes several files
+    if os.path.getsize(path) > MAX_BYTES and len(objects) > 1:
+        os.remove(path)
+        half = len(objects) // 2
+        stem = path[:-4]
+        return (export_objects(objects[:half], stem + "-1.glb")
+                + export_objects(objects[half:], stem + "-2.glb"))
+    return [path]
+
+
+exported = {}
+for system, objects in systems.items():
+    files = export_objects(objects, os.path.join(out_dir, system + ".glb"))
+    exported[system] = {
+        "files": [os.path.basename(name) for name in files],
+        "count": len(objects),
+    }
+    print(f"Exported {system}: {len(objects)} structures in {len(files)} files")
 
 index = {
     "source": "Z-Anatomy",
-    "systems": {system: {"file": system + ".glb", "count": len(objects)} for system, objects in systems.items()},
+    "systems": exported,
     "parts": sorted(parts, key=lambda part: part["name"].lower()),
 }
 with open(os.path.join(out_dir, "index.json"), "w", encoding="utf-8") as out:
