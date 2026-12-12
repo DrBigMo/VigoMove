@@ -300,3 +300,69 @@ a.card:hover {
     max-height: none;
   }
 }
+
+
+/* Guide page */
+
+.guide {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.guide h2 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+.guide p,
+.guide li,
+.guide td {
+  color: var(--muted);
+}
+
+.guide p {
+  margin: 10px 0 0;
+}
+
+.guide ol,
+.guide ul {
+  margin: 0;
+  padding-inline-start: 22px;
+}
+
+.guide li {
+  margin-bottom: 6px;
+}
+
+.guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.guide th,
+.guide td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 6px;
+  text-align: start;
+}
+
+.guide th {
+  color: var(--text);
+}
+
+.guide section:last-child {
+  border-color: #cfe4e4;
+  background: #eef7f7;
+}

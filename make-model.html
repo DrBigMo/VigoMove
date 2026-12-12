@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ساخت مدل سه‌بعدی آناتومی | VigoMove</title>
+  <meta name="description" content="راهنمای ساختن مدل سه‌بعدی آناتومی با کیفیت بالا با Blender، Nomad Sculpt و داده‌های آزاد">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">VigoMove</a>
+    <nav>
+      <a href="index.html">خانه</a>
+      <a href="anatomy.html">آناتومی</a>
+      <a href="make-model.html" aria-current="page">ساخت مدل</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>ساخت مدل سه‌بعدی آناتومی</h1>
+    <p>مدل‌هایی مثل anatomy.app با نرم‌افزار حرفه‌ای و در چند سال ساخته می‌شوند. این راهنما می‌گوید با چه ابزارها، چه مسیری و چه زمانی می‌شود به آن کیفیت رسید.</p>
+  </section>
+
+  <main class="guide">
+    <section>
+      <h2>مدل تجاری چطور ساخته می‌شود</h2>
+      <ol>
+        <li><strong>مدل پایه:</strong> یک بدن انسان با توپولوژی تمیز (کوئد)، معمولاً خریداری یا اسکن‌شده.</li>
+        <li><strong>مجسمه‌سازی:</strong> با ZBrush یا Blender Sculpt، هر عضله جداگانه مجسمه می‌شود؛ چون در اپ هر عضله باید جدا انتخاب شود. مرجع: اطلس‌های آناتومی، عکس‌های جسد، MRI.</li>
+        <li><strong>رتپولوژی:</strong> سطح چندمیلیون‌مثلثی به مش تمیز با چند هزار کوئد تبدیل می‌شود.</li>
+        <li><strong>سابدویژن و UV:</strong> سطح صاف و یک UV تمیز برای هر عضله.</li>
+        <li><strong>بافت:</strong> فیبرهای عضله در جهت واقعی رنگ و نرمال‌مپ می‌شوند؛ محل تاندون روشن‌تر، شکم عضله قرمزتر.</li>
+        <li><strong>شیدینگ PBR:</strong> نور محیط، سایه‌ی نرم و AO پخته‌شده.</li>
+        <li><strong>خروجی:</strong> GLB با یک نود برای هر عضله و نام درست، برای نمایش در اپ سه‌بعدی.</li>
+      </ol>
+      <p>زمان واقعی: یک عضله در این کیفیت حدود ۴ تا ۱۰ ساعت کار یک هنرمند باتجربه است؛ کل بدن بالای ۲۰۰۰ ساعت. یعنی یک تیم کوچک و یک تا دو سال، یا یک نفر چند سال.</p>
+    </section>
+
+    <section>
+      <h2>ابزارها</h2>
+      <table>
+        <thead>
+          <tr><th>ابزار</th><th>کار</th><th>هزینه</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Blender</td><td>مجسمه‌سازی، رتپولوژی، UV، بافت، خروجی GLB</td><td>رایگان</td></tr>
+          <tr><td>ZBrush</td><td>مجسمه‌سازی حرفه‌ای</td><td>اشتراک سالانه</td></tr>
+          <tr><td>Nomad Sculpt (iPad)</td><td>مجسمه‌سازی و رنگ روی خود آیپد</td><td>خرید یک‌باره</td></tr>
+          <tr><td>Substance Painter</td><td>بافت حرفه‌ای</td><td>اشتراک</td></tr>
+          <tr><td>3D Slicer</td><td>قطعه‌بندی MRI و CT و ساخت مش از آن</td><td>رایگان</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>مرجع و یادگیری</h2>
+      <ul>
+        <li>دوره‌های مجسمه‌سازی <a href="https://studio.blender.org/training/" target="_blank" rel="noopener">Blender Studio</a>.</li>
+        <li>کتاب‌های <em>Anatomy for Sculptors</em>؛ بهترین مرجع فرم عضلات برای مجسمه‌ساز.</li>
+        <li><a href="https://nomadsculpt.com/" target="_blank" rel="noopener">Nomad Sculpt</a> روی آیپد، برای شروع بدون کامپیوتر.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>داده‌های آزاد برای شروع</h2>
+      <ul>
+        <li><a href="https://www.nlm.nih.gov/research/visible/visible_human.html" target="_blank" rel="noopener">Visible Human Project</a> (آمریکا): برش‌های CT و MRI و عکس جسد، مالکیت عمومی. با <a href="https://www.slicer.org/" target="_blank" rel="noopener">3D Slicer</a> می‌شود از آن مش ساخت.</li>
+        <li><a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a>: همان مدلی که اکنون در VigoMove استفاده می‌شود، CC BY-SA 4.0.</li>
+        <li>هر مشی که از این‌ها بسازید، باید همان مجوز CC BY-SA 4.0 را داشته باشد.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>مسیر واقع‌بینانه برای VigoMove</h2>
+      <ol>
+        <li><strong>اکنون:</strong> مدل آزاد فعلی با نورپردازی و بافت خوب نمایش داده می‌شود.</li>
+        <li><strong>قدم بعد، روی آیپد:</strong> عضلاتی که در مدل نیستند (پرینه، ساب‌اکسیپیتال، زبان، گوش) را در Nomad Sculpt مجسمه کنید، GLB بگیرید و در پروژه بگذارید؛ آن‌ها با نام درست به مدل اضافه می‌شوند.</li>
+        <li><strong>برای کیفیت کامل تجاری:</strong> Blender را روی یک کامپیوتر یاد بگیرید و بدن را از پایه مجسمه کنید؛ این یک پروژه‌ی چندساله است، نه چند هفته.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>حق نشر</h2>
+      <p>هندسه، بافت و رنگ مدل anatomy.app مالکیت خصوصی است و کپی کردن فایل‌هایش مجاز نیست؛ اما ساختن مدل خودتان با همان روش و همان داده‌های آزاد کاملاً ممکن است.</p>
+    </section>
+  </main>
+</body>
+</html>
