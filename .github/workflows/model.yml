@@ -12,22 +12,39 @@ permissions:
   contents: write
 
 jobs:
-  inventory:
+  model:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Blender and unzip
+      - name: Install unzip
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender unzip
-          blender --version
+          sudo apt-get install -y unzip
+
+      # Ubuntu's blender package ships without numpy, so the official build is used
+      - name: Restore Blender
+        uses: actions/cache@v4
+        with:
+          path: blender
+          key: blender-4.2.23-linux-x64
+
+      - name: Install Blender
+        run: |
+          if [ ! -x blender/blender ]; then
+            curl -fL -o blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz
+            mkdir -p blender
+            tar -xJf blender.tar.xz -C blender --strip-components=1
+            rm blender.tar.xz
+          fi
+          blender/blender --version
 
       - name: Download Z-Anatomy (CC BY-SA 4.0)
         run: |
           mkdir -p source
           curl -fL -o source/Z-Anatomy.zip https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/master/Z-Anatomy.zip
           unzip -q source/Z-Anatomy.zip -d source/unzipped
+          curl -fL -o source/TA2.csv https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/master/TA2.csv
 
       - name: Inventory the .blend files
         run: |
@@ -37,18 +54,21 @@ jobs:
           i=0
           while read -r blend; do
             i=$((i+1))
-            blender -b "$blend" --python scripts/blend_inventory.py -- "inventory/objects-$i.tsv" || true
+            blender/blender -b "$blend" --python scripts/blend_inventory.py -- "inventory/objects-$i.tsv" || true
           done < inventory/blend-files.txt
 
       - name: Export glTF per body system
         run: |
-          blender -b source/unzipped/Z-Anatomy/Startup.blend --python-exit-code 1 --python scripts/export_gltf.py -- export
+          blender/blender -b source/unzipped/Z-Anatomy/Startup.blend --python-exit-code 1 --python scripts/export_gltf.py -- export
           ls export/*.glb > /dev/null || { echo "No .glb files were exported"; exit 1; }
           for f in export/*.glb; do
             size=$(stat -c %s "$f")
             echo "$f $size bytes"
             if [ "$size" -ge 20000000 ]; then echo "$f is over jsDelivr's 20 MB limit"; exit 1; fi
           done
+
+      - name: Compare with Terminologia Anatomica
+        run: python3 scripts/coverage.py export/index.json source/TA2.csv inventory/muscle-coverage.tsv
 
       - name: Publish model files to the model-data branch
         env:
