@@ -17,33 +17,27 @@ const FIRST = ['skeletal', 'muscular'];
 // and their surface takes a fibre texture, which needs UVs the source model does not have.
 const OUTLINED = new Set(['muscular']);
 const TEXTURED = new Set(['muscular']);
-const TEXTURE_SIZE = 0.05;
+const FIBRE_ACROSS = 0.02;
+const FIBRE_ALONG = 0.07;
 const outlineMaterial = new THREE.MeshBasicMaterial({ color: 0x241713, side: THREE.BackSide });
 
-// Projects each vertex's position along the axis its normal points away from, so a texture
-// tiles over the surface whatever UVs the source model carries, which are unusable here.
-function addBoxUv(geometry) {
+// The fibre texture runs along its vertical axis, so each muscle is mapped with its own
+// longest dimension as that axis: the fibres then run from one attachment towards the
+// other, whatever direction the muscle lies in. The texture's other coordinate follows the
+// muscle's second dimension, where the fibres lie side by side.
+function addFibreUv(geometry) {
+  if (!geometry.boundingBox) geometry.computeBoundingBox();
+  const box = geometry.boundingBox;
+  const size = box.getSize(new THREE.Vector3());
+  const axes = ['x', 'y', 'z'].sort((a, b) => size[b] - size[a]);
+  const along = axes[0];
+  const across = axes[1];
   const position = geometry.attributes.position;
-  const normal = geometry.attributes.normal;
-  if (!normal) return;
+  const read = { x: 'getX', y: 'getY', z: 'getZ' };
   const uv = new Float32Array(position.count * 2);
   for (let i = 0; i < position.count; i += 1) {
-    const x = position.getX(i) / TEXTURE_SIZE;
-    const y = position.getY(i) / TEXTURE_SIZE;
-    const z = position.getZ(i) / TEXTURE_SIZE;
-    const nx = Math.abs(normal.getX(i));
-    const ny = Math.abs(normal.getY(i));
-    const nz = Math.abs(normal.getZ(i));
-    if (nx >= ny && nx >= nz) {
-      uv[i * 2] = z;
-      uv[i * 2 + 1] = y;
-    } else if (ny >= nx && ny >= nz) {
-      uv[i * 2] = x;
-      uv[i * 2 + 1] = z;
-    } else {
-      uv[i * 2] = x;
-      uv[i * 2 + 1] = y;
-    }
+    uv[i * 2] = position[read[across]](i) / FIBRE_ACROSS;
+    uv[i * 2 + 1] = position[read[along]](i) / FIBRE_ALONG;
   }
   geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
 }
@@ -103,7 +97,7 @@ export async function loadAtlas(materialFor, onAtlas, onProgress, onSystem) {
         node.userData.part = part;
         node.userData.material = node.material;
         node.userData.box = new THREE.Box3().setFromObject(node);
-        if (TEXTURED.has(part.system)) addBoxUv(node.geometry);
+        if (TEXTURED.has(part.system)) addFibreUv(node.geometry);
         // A dark hull drawn slightly larger shows its back faces at the edges, which keeps
         // a muscle separate from the muscle it overlaps
         if (OUTLINED.has(part.system)) {

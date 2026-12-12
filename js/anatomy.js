@@ -5,8 +5,8 @@ import { loadAtlas } from './atlas.js';
 
 // Systems of the Z-Anatomy model: Persian name, colour and description.
 const SYSTEMS = {
-  skeletal: { fa: 'اسکلت', color: 0xe2d9ba, desc: 'استخوان‌ها چارچوب بدن را می‌سازند، از اندام‌ها محافظت می‌کنند و محل اتصال عضلات‌اند.' },
-  muscular: { fa: 'عضلات', color: 0xa85b50, desc: 'عضلات با کشیدن نقاط اتصال خود حرکت ایجاد می‌کنند و وضعیت بدن را حفظ می‌کنند.' },
+  skeletal: { fa: 'اسکلت', color: 0xece7db, desc: 'استخوان‌ها چارچوب بدن را می‌سازند، از اندام‌ها محافظت می‌کنند و محل اتصال عضلات‌اند.' },
+  muscular: { fa: 'عضلات', color: 0xbf837a, desc: 'عضلات با کشیدن نقاط اتصال خود حرکت ایجاد می‌کنند و وضعیت بدن را حفظ می‌کنند.' },
   cardiac: { fa: 'قلب', color: 0xb96760, desc: 'قلب پمپ چهار حفره‌ای است که خون را در گردش ریوی و بدنی به جریان می‌اندازد.' },
   sensory: { fa: 'اندام‌های حسی', color: 0xb0c8ce, desc: 'این ساختارها بینایی، شنوایی و تعادل را فراهم می‌کنند.' },
   arterial: { fa: 'شریان‌ها', color: 0xc05245, desc: 'شریان‌ها خون را از قلب به بافت‌ها یا ریه‌ها می‌برند.' },
@@ -45,6 +45,8 @@ renderer.toneMappingExposure = 1.05;
 viewer.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
+// A dark stage, as an anatomy atlas is shown, so the body reads without a white glare
+scene.background = new THREE.Color(0x14191d);
 // A soft room environment shades the curved surfaces, so they read as anatomy and not as plastic
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -53,12 +55,12 @@ const camera = new THREE.PerspectiveCamera(30, 1, 0.02, 50);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 0.7));
-const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3338, 0.6));
+const keyLight = new THREE.DirectionalLight(0xfff4ea, 2.1);
 keyLight.position.set(2, 3, 4);
-const fillLight = new THREE.DirectionalLight(0xffffff, 0.7);
+const fillLight = new THREE.DirectionalLight(0xdfe9ff, 0.9);
 fillLight.position.set(-3, 1, -2);
-const rimLight = new THREE.DirectionalLight(0xffffff, 0.5);
+const rimLight = new THREE.DirectionalLight(0xffffff, 0.8);
 rimLight.position.set(0, 1, -4);
 scene.add(keyLight, fillLight, rimLight);
 
@@ -88,17 +90,21 @@ for (const [id, system] of Object.entries(SYSTEMS)) {
 // The muscles carry the fibres of a real histological photograph of muscle tissue
 // (textures/muscle-fibres.jpg, CC BY-SA 3.0, credited in ATTRIBUTION.md). The photograph
 // is H&E stained, so its magenta tones become a grey detail map: each structure keeps its
-// own colour and the fibres show as light and shade.
+// own colour and the fibres show as light and shade. The photograph is turned a quarter
+// around, so its fibres run along the texture's vertical axis, which the model maps along
+// each muscle's own length.
 new THREE.TextureLoader().load('textures/muscle-fibres.jpg', (photo) => {
   const canvas = document.createElement('canvas');
-  canvas.width = photo.image.width;
-  canvas.height = photo.image.height;
+  canvas.width = photo.image.height;
+  canvas.height = photo.image.width;
   const context = canvas.getContext('2d');
-  context.drawImage(photo.image, 0, 0);
+  context.translate(canvas.width / 2, canvas.height / 2);
+  context.rotate(Math.PI / 2);
+  context.drawImage(photo.image, -photo.image.width / 2, -photo.image.height / 2);
   const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
   for (let i = 0; i < pixels.data.length; i += 4) {
     const grey = (0.3 * pixels.data[i] + 0.59 * pixels.data[i + 1] + 0.11 * pixels.data[i + 2]) / 255;
-    const value = Math.round(255 * (0.4 + 0.6 * grey));
+    const value = Math.round(255 * (0.5 + 0.5 * grey));
     pixels.data[i] = value;
     pixels.data[i + 1] = value;
     pixels.data[i + 2] = value;
@@ -134,7 +140,7 @@ function materialFor(system, id) {
   const shades = materials[system];
   return shades ? shades[hash(id) % shades.length] : otherMaterial;
 }
-const highlight = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0x3a2a00, roughness: 0.4 });
+const highlight = new THREE.MeshStandardMaterial({ color: 0xffd9a0, emissive: 0x4a2f00, roughness: 0.45 });
 
 let meshes = [];
 let modelHeight = 1.8;

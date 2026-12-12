@@ -199,7 +199,7 @@ a.card:hover {
   position: relative;
   height: 70vh;
   min-height: 420px;
-  background: radial-gradient(circle at 50% 35%, #ffffff, #e9f1f3);
+  background: radial-gradient(circle at 50% 35%, #2b3339, #101417);
   border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
@@ -219,7 +219,7 @@ a.card:hover {
   text-align: center;
   margin: 0;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: #c6d2d8;
   pointer-events: none;
 }
 
